@@ -5,28 +5,25 @@ export type PortfolioTechStackItem = {
 };
 
 export const STACK_CONTENT: PortfolioTechStackItem[] = [
+  // Language & Scripting
   { name: 'Python', iconName: 'python', category: 'Language' },
-  { name: 'Go', iconName: 'go', category: 'Language' },
-  { name: 'TypeScript', iconName: 'typescript', category: 'Language' },
+  { name: 'SQL', iconName: 'postgresql', category: 'Language' },
+  { name: 'Bash', iconName: 'gnubash', category: 'Language' },
+
+  // AI, LLM & Backend Frameworks
   { name: 'FastAPI', iconName: 'fastapi', category: 'Framework' },
-  { name: 'Laravel', iconName: 'laravel', category: 'Framework' },
-  { name: 'Kotlin', iconName: 'kotlin', category: 'Language' },
-  { name: 'Gin Gonic', iconName: 'gin', category: 'Framework' },
-  { name: 'PostgreSQL', iconName: 'postgresql', category: 'Tool' },
-  { name: 'Redis', iconName: 'redis', category: 'Tool' },
-  { name: 'RabbitMQ', iconName: 'rabbitmq', category: 'Tool' },
-  { name: 'Git', iconName: 'git', category: 'Tool' },
-  { name: 'Docker', iconName: 'docker', category: 'Tool' },
-  { name: 'Github Actions', iconName: 'githubactions', category: 'Tool' },
-  { name: 'MLflow', iconName: 'mlflow', category: 'Tool' },
-  { name: 'Prometheus', iconName: 'prometheus', category: 'Tool' },
-  { name: 'Grafana', iconName: 'grafana', category: 'Tool' },
-  { name: 'Scikit-learn', iconName: 'scikitlearn', category: 'Framework' },
   { name: 'TensorFlow', iconName: 'tensorflow', category: 'Framework' },
-  { name: 'Langchain', iconName: 'langchain', category: 'Framework' },
-  { name: 'Qdrant', iconName: 'qdrant', category: 'Tool' },
+  { name: 'PyTorch', iconName: 'pytorch', category: 'Framework' },
+  { name: 'Hugging Face', iconName: 'huggingface', category: 'Framework' },
+  { name: 'Google Gemini API', iconName: 'googlegemini', category: 'Framework' },
+  { name: 'LangChain', iconName: 'langchain', category: 'Framework' },
+  { name: 'Model Context Protocol', iconName: 'modelcontextprotocol', category: 'Framework' },
+
+  // Data, Vector DB & Tools
   { name: 'Pandas', iconName: 'pandas', category: 'Tool' },
-  { name: 'DigitalOcean', iconName: 'digitalocean', category: 'Cloud' },
-  { name: 'AWS', iconName: 'amazonwebservices', category: 'Cloud' },
-  { name: 'Linux', iconName: 'linux', category: 'Cloud' },
+  { name: 'NumPy', iconName: 'numpy', category: 'Tool' },
+  { name: 'Qdrant', iconName: 'qdrant', category: 'Tool' },
+  { name: 'Git', iconName: 'git', category: 'Tool' },
+  { name: 'GitHub', iconName: 'github', category: 'Tool' },
+  { name: 'Linux', iconName: 'linux', category: 'Tool' },
 ];

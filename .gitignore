@@ -21,3 +21,8 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Test and agent outputs
+.agents/
+tests/screenshots/
+tests/responsive-stress-results.json

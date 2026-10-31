@@ -1,9 +1,7 @@
-import logoAvenir from '$lib/assets/images/logo-avenir.webp';
-import logoOrbit from '$lib/assets/images/logo-orbit-future-academy.webp';
-import logoStifarm from '$lib/assets/images/logo-stifarm.webp';
-import logoAppskep from '$lib/assets/images/logo-appskep.webp';
+import logoBaliTower from '$lib/assets/images/logo-balitower.webp';
 import logoBangkit from '$lib/assets/images/logo-bangkit.webp';
-import logoNatta from '$lib/assets/images/natta-icon.png';
+import logoScua from '$lib/assets/images/logo-scua.webp';
+import logoUgm from '$lib/assets/images/logo-ugm.webp';
 
 export type ExperienceItem = {
   company: string;
@@ -17,79 +15,87 @@ export type ExperienceItem = {
 
 export const experiences: ExperienceItem[] = [
   {
-    company: 'PT. Avenir Fortuna Corporindo',
-    role: 'Web Developer',
+    company: 'PT. Bali Towerindo Sentra, Tbk',
+    role: 'AI Engineer Intern',
+    type: 'Jakarta',
+    logo: logoBaliTower,
+    period: 'Aug 2026 - Oct 2026',
+    description: [
+      'Built an end-to-end Multimodal Document Extraction Pipeline combining layout-aware OCR and Vision-Language Models (VLMs) with automated quality checks to extract structured text, tables, and diagrams.',
+      'Developed a Hybrid RAG & Text-to-SQL System using Vector Databases and reranking, supporting background document indexing and concurrent search queries.',
+      'Managed on-premise LLM & VLM Inference Server Deployment using vLLM and llama.cpp, configuring quantized models and GPU resource allocation for production serving.',
+      'Implemented FastAPI & Model Context Protocol (MCP) services with human-in-the-loop review workflows to expose verified document data to external chatbot applications.',
+    ],
+    tags: [
+      'Multimodal LLM',
+      'VLM',
+      'OCR',
+      'Hybrid RAG',
+      'Text-to-SQL',
+      'vLLM',
+      'llama.cpp',
+      'FastAPI',
+      'MCP',
+    ],
+  },
+  {
+    company: 'Universitas Gadjah Mada',
+    role: 'Undergraduate Researcher — Agentic RAG & Temporal Knowledge Graph',
+    type: 'Yogyakarta',
+    logo: logoUgm,
+    period: 'Aug 2025 - Feb 2026',
+    description: [
+      'Developed an Agentic RAG System integrating Temporal Knowledge Graphs to manage long-term conversational memory in multi-turn chatbots.',
+      'Evaluated retrieval accuracy and context retention on Indonesian-language queries to reduce factual hallucinations in LLM responses.',
+    ],
+    tags: ['Agentic RAG', 'Temporal Knowledge Graphs', 'LLMs', 'Hallucination Mitigation', 'NLP'],
+  },
+  {
+    company: 'Sekolah Catur Utut Adianto (SCUA) Pusat',
+    role: 'Chess Instructor & IT Staff',
     type: 'Remote',
-    logo: logoAvenir,
-    period: 'Sep 2026',
+    logo: logoScua,
+    period: 'Oct 2024 - Dec 2024',
     description: [
-      'Developed and maintained a Laravel web application by implementing features, fixing bugs, and improving application workflows.',
-      'Improved role-based access and registration flows, and troubleshot email-service issues.',
-      'Implemented HTTP security headers, improving the SecurityHeaders.com evaluation from Grade F to Grade A.',
+      'Taught structured chess classes as a FIDE Candidate Master, covering opening preparation, tactical calculation, and endgame strategy.',
+      'Supported the school’s daily IT operations, digital teaching materials, and online class infrastructure.',
     ],
-    tags: ['Laravel', 'PHP', 'MySQL', 'Role-based Access', 'Security Headers'],
+    tags: ['FIDE Candidate Master', 'Chess Instruction', 'IT Operations', 'Digital Teaching'],
   },
   {
-    company: 'Orbit Future Academy',
-    role: 'AWS re/Start Trainee',
-    type: 'Remote',
-    logo: logoOrbit,
-    period: 'Mar 2026 - Jun 2026',
-    description: [
-      'Completed the AWS re/Start cloud computing training program through Orbit Future Academy.',
-      'Built foundational skills in AWS, Linux, networking, databases, security, and Python through hands-on learning.',
-    ],
-    tags: ['AWS', 'Cloud Computing', 'Linux', 'Networking', 'Python', 'Databases'],
-  },
-  {
-    company: 'Natta Std',
-    role: 'Product Wizard',
-    type: 'Padang, Indonesia',
-    logo: logoNatta,
-    period: 'Oct 2025 - Present',
-    description: [
-      'Currently developing Natta POS, Natta NFC, and Natta SBC.',
-      'Contribute to product planning and hands-on software development alongside the team.',
-    ],
-    tags: ['Product Development', 'Software Development', 'POS', 'NFC'],
-  },
-  {
-    company: 'STIFARM Padang',
-    role: 'Android Developer',
-    type: 'Padang, Indonesia',
-    period: 'Sep 2025 - Oct 2025',
-    logo: logoStifarm,
-    description: [
-      'Built an Android POS system using Kotlin and Jetpack Compose for laboratory equipment and material usage transactions.',
-      'Replaced manual transaction recording with a digital workflow.',
-      'Integrated PDF invoice generation and thermal receipt printing for transaction documentation and reporting.',
-    ],
-    tags: ['Kotlin', 'Jetpack Compose', 'Android', 'POS', 'PDF', 'Thermal Printing'],
-  },
-  {
-    company: 'PT. Aplikasi Kriya Pratama',
-    role: 'AI Intern',
-    type: 'Padang, Indonesia',
-    logo: logoAppskep,
-    period: 'Jul 2025 - Sep 2025',
-    description: [
-      'Designed and developed a RAG chatbot for contextual question answering from educational video content.',
-      'Collaborated with the CTO on rapid prototyping and technical validation.',
-      'Integrated AI, backend, vector search, and caching components into a deployable architecture.',
-    ],
-    tags: ['RAG', 'Python', 'FastAPI', 'Qdrant', 'Redis', 'Docker'],
-  },
-  {
-    company: 'Bangkit Academy',
-    role: 'Machine Learning Cohort',
+    company: 'Bangkit Academy (Google, GoTo & Traveloka)',
+    role: 'Machine Learning Cohort (Distinction Graduate)',
     type: 'Remote',
     logo: logoBangkit,
     period: 'Sep 2024 - Dec 2024',
     description: [
-      'Completed the intensive Machine Learning learning path in Bangkit Academy 2024, a Google-led program developed with Indonesia’s Ministry of Education, Culture, Research, and Technology.',
-      'Studied Python, machine learning, TensorFlow, computer vision, and cloud deployment through more than 900 hours of technical learning, soft skills, English, and hands-on projects.',
-      'Bangkit was supported by industry founding partners including GoTo and Traveloka.',
+      'Graduated with Distinction (Top 10% of cohort) from an intensive Machine Learning program covering data preparation, deep learning, and model deployment with TensorFlow.',
+      'Capstone — FixU: Developed a mental health screening application combining Neural Networks and RAG with the Gemini API, incorporating user feedback to refine response relevance.',
     ],
-    tags: ['Python', 'Machine Learning', 'Computer Vision', 'TensorFlow', 'Image Classification'],
+    tags: ['Python', 'Machine Learning', 'Deep Learning', 'TensorFlow', 'RAG', 'Gemini API'],
+  },
+  {
+    company: 'KKN-PPM UGM (Community Service)',
+    role: 'AI Literacy Speaker & Facilitator',
+    type: 'Sleman, Yogyakarta',
+    logo: logoUgm,
+    period: 'Jul 2024 - Aug 2024',
+    description: [
+      'Organized and delivered the workshop “Utilizing ChatGPT for Education” for elementary school teachers on using Generative AI in daily teaching activities.',
+      'Introduced practical Prompt Engineering techniques (role prompting, output formatting, and context constraints) to assist teachers in drafting lesson plans, syllabi, and classroom materials.',
+    ],
+    tags: ['Generative AI', 'Prompt Engineering', 'AI Literacy', 'Education'],
+  },
+  {
+    company: 'UKM Catur UGM',
+    role: 'Manager of Training',
+    type: 'Yogyakarta',
+    logo: logoUgm,
+    period: 'Jan 2023 - Dec 2023',
+    description: [
+      'Coordinated the training curriculum and weekly practice schedules for the university chess club.',
+      'Prepared study materials and organized internal sparring and tournament preparation for club members.',
+    ],
+    tags: ['Training Management', 'Curriculum Design', 'Competitive Chess', 'Leadership'],
   },
 ];

@@ -1,66 +1,85 @@
-import cekrekPreview from '$lib/assets/cekrek.png';
-import nanteePreview from '$lib/assets/nantee.png';
-import nattaPosPreview from '$lib/assets/nattapos.png';
+import productFallback from '$lib/assets/images/404.webp';
 
 export const products = [
   {
-    id: 'cekrek-studio',
-    title: 'cekrek.studio',
-    category: 'Event Photo Album',
-    description: 'Bring guest photos and the stories behind them into one shared event album. Every angle of your celebration, together in one place.',
-    headline: 'One event. Every perspective. One shared story.',
-    audience: 'Weddings, graduations, farewells, birthdays, and reunions.',
-    offer: 'Cekrek is being built to help hosts collect memories from the people who were there. Guests will join an event through a QR code or link in their phone browser, then contribute their own photos and stories to a shared album.',
-    features: ['A shared event album for photos from many guests.', 'QR code or event-link access designed for phone browsers.', 'Stories alongside photos to keep the meaning behind each moment.'],
-    benefits: ['Keep different perspectives of the same celebration together.', 'Give spontaneous guest moments a place alongside the main event story.', 'Revisit memories with the people who helped create them.'],
-    tags: ['Shared albums', 'QR access', 'Photo stories'],
-    status: 'In development — explore the sample album. Event creation and photo uploads are not available yet.',
-    cta: 'Explore the sample album',
-    url: 'https://cekrek.studio/',
-    image: cekrekPreview
-  },
-  {
-    id: 'nantee',
-    title: 'Nantee',
-    category: 'Digital Invitations',
-    description: 'Create a warm, personal digital invitation for your next celebration. Bring event details, photos, and guest information together in one shareable link.',
-    headline: 'An invitation that feels like your story.',
-    audience: 'Couples and hosts planning weddings, engagements, birthdays, graduations, and other celebrations.',
-    offer: 'Nantee offers digital invitation templates that help you introduce your celebration beautifully and share it easily. Choose a design, add your story and event details, then send personalized invitation links to your guests.',
-    features: ['Invitation templates for different celebrations and visual styles.', 'Personalized guest links that are easy to share through WhatsApp.', 'Event details and location directions in one place.', 'RSVP, guest wishes, photo galleries, music, and digital gift information, depending on your package.'],
-    benefits: ['Share event information without distributing printed invitations.', 'Make each guest feel welcome with a personalized invitation.', 'Help guests find the venue and prepare for your celebration.'],
-    tags: ['Invitation templates', 'Guest links', 'RSVP'],
-    status: 'Explore the available templates and packages on Nantee. Features vary by package.',
-    cta: 'Find your invitation',
-    url: 'https://nantee.web.id/',
-    image: nanteePreview
-  },
-  {
-    id: 'natta-pos',
-    title: 'Natta POS',
-    category: 'Point of Sale',
+    id: 'indonesian-sft-t5gemma-2',
+    title: 'Indonesian SFT T5Gemma-2',
+    category: 'Open-Weight Language Model',
     description:
-      'Keep everyday shop operations in one place, from your menu and checkout to transaction records and cash sessions.',
-    headline: 'A practical business kit for your daily sales.',
-    audience: 'Shop owners and cashiers who need a focused point-of-sale workspace.',
+      'Fine-tuned T5Gemma-2 model adapted via Supervised Fine-Tuning (SFT) and LoRA/PEFT for Indonesian conversational and question-answering workflows.',
+    headline: 'Indonesian conversational & QA intelligence on compact open weights.',
+    audience:
+      'Indonesian AI developers, researchers, and teams building local-language NLP applications.',
     offer:
-      'Natta POS brings cashier operations, menu management, transactions, and cash sessions into a browser-based business kit. Keep the tools used at the counter together so your team can focus on serving customers.',
+      'Indonesian SFT T5Gemma-2 provides open fine-tuned weights and documentation on Hugging Face, trained with parameter-efficient LoRA/PEFT and custom callbacks for strong Indonesian QA performance on accessible hardware.',
     features: [
-      'A cashier workspace for recording sales.',
-      'Menu management for the items your shop offers.',
-      'Transaction records for reviewing sales activity.',
-      'Cash sessions for organizing activity at the counter.',
+      'Supervised Fine-Tuning (SFT) tailored for Indonesian dialogue and question answering.',
+      'Parameter-efficient LoRA / PEFT adaptation for efficient inference and deployment.',
+      'Published weights and ready-to-use Hugging Face documentation.',
     ],
     benefits: [
-      'Keep sales and menu information in a single workspace.',
-      'Review recorded transactions when checking daily activity.',
-      'Organize cashier work around cash sessions.',
+      'Run Indonesian-capable language models on modest GPU resources.',
+      'Integrate open weights into custom RAG or conversational pipelines.',
+      'Reproduce and extend parameter-efficient fine-tuning workflows.',
     ],
-    tags: ['Cashier', 'Transactions', 'Cash sessions'],
-    status: 'Visit Natta POS to explore the application and available access.',
-    cta: 'Explore Natta POS',
-    url: 'https://pos.natta.biz.id/',
-    image: nattaPosPreview,
+    tags: ['T5Gemma-2', 'LoRA / PEFT', 'Hugging Face'],
+    status: 'Published on Hugging Face with model weights and usage documentation.',
+    cta: 'Explore on Hugging Face',
+    url: 'https://huggingface.co/',
+    image: productFallback,
+  },
+  {
+    id: 'urfinance',
+    title: 'UrFinance',
+    category: 'Multimodal AI Finance Assistant',
+    description:
+      'Personal finance tracking application using a Multimodal LLM to extract transaction details from receipt and invoice images via OCR.',
+    headline: 'Turn receipt photos into structured financial insights.',
+    audience: 'Individuals and small teams automating expense tracking from receipts and invoices.',
+    offer:
+      'Built as a Top 50 Finalist project at the Meta Hackathon, UrFinance combines Multimodal LLM OCR with a backend categorization pipeline to parse, classify, and summarize expenses automatically.',
+    features: [
+      'Multimodal LLM & OCR extraction from receipt and invoice images.',
+      'Automated expense parsing and category classification.',
+      'Structured financial summaries and spending reports.',
+    ],
+    benefits: [
+      'Eliminate manual data entry from paper and digital receipts.',
+      'Keep categorized expense histories organized automatically.',
+      'Generate clear financial summaries from raw transaction images.',
+    ],
+    tags: ['Multimodal LLM', 'Receipt OCR', 'Expense Pipeline'],
+    status: 'Meta Hackathon Top 50 Finalist prototype.',
+    cta: 'View on GitHub',
+    url: 'https://github.com/daruoktab',
+    image: productFallback,
+  },
+  {
+    id: 'fixu',
+    title: 'FixU',
+    category: 'AI Mental Health Screening',
+    description:
+      'Mental health screening application combining Neural Networks and Retrieval-Augmented Generation (RAG) with the Google Gemini API.',
+    headline: 'Grounded AI screening and empathetic support.',
+    audience:
+      'Users seeking preliminary mental health screening and curated informational guidance.',
+    offer:
+      'Developed as a Bangkit Academy 2024 Distinction Capstone project, FixU pairs TensorFlow Neural Network screening models with a Gemini-powered RAG assistant that refines responses using user feedback.',
+    features: [
+      'TensorFlow Neural Network models for preliminary mental health screening.',
+      'Retrieval-Augmented Generation (RAG) powered by the Google Gemini API.',
+      'User feedback integration to continuously improve response relevance.',
+    ],
+    benefits: [
+      'Combine structured ML screening with context-grounded generative responses.',
+      'Reduce ungrounded advice through curated RAG knowledge retrieval.',
+      'Continuously refine response quality based on user feedback.',
+    ],
+    tags: ['TensorFlow', 'Gemini API', 'RAG'],
+    status: 'Bangkit Academy 2024 Distinction Capstone project.',
+    cta: 'View on GitHub',
+    url: 'https://github.com/daruoktab',
+    image: productFallback,
   },
 ];
 

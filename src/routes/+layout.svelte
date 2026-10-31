@@ -4,45 +4,54 @@
   import icon from '$lib/assets/images/tangent.webp';
   import profileImage from '$lib/assets/images/image1-1024.webp';
 
-  const siteUrl = 'https://attmhd.me';
-  const siteTitle = $derived(page.data.title ?? 'Page not found | Muhammad Attan');
+  const siteUrl = 'https://daruoktab.dev';
+  const siteTitle = $derived(page.data.title ?? 'Page not found | Daru Okta Buana');
   const canonical = $derived(page.data.canonical ?? new URL(page.url.pathname, siteUrl).href);
   const siteDescription = $derived(
     page.data.description ??
-      'Muhammad Attan is a software engineer focused on backend systems, AI/ML, DevOps, MLOps, and practical digital products.',
+      'Daru Okta Buana is an AI/ML Engineer specializing in artificial intelligence, machine learning models, RAG pipelines, and deep learning. Explore projects in scaling AI models.',
   );
   const structuredData = $derived({
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person',
-        name: 'Muhammad Attan',
-        alternateName: 'Attan',
+        name: 'Daru Okta Buana',
+        alternateName: 'Daru',
         url: siteUrl,
         image: `${siteUrl}${profileImage}`,
-        jobTitle: 'Software Engineer',
+        jobTitle: 'AI/ML Engineer',
+        email: 'daruoktab@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bekasi',
+          addressCountry: 'Indonesia',
+        },
         description:
-          'Portfolio of Muhammad Attan, software engineer focused on backend systems, AI/ML, DevOps, and MLOps.',
+          'I am an AI/ML Engineer with a focus on designing, training, and deploying deep learning models, RAG pipelines, and intelligent applications.',
         sameAs: [
-          'https://github.com/attmhd',
-          'https://linkedin.com/in/attmhd',
-          'https://attmhd.medium.com/',
+          'https://github.com/daruoktab',
+          'https://www.linkedin.com/in/daru-okta-buana/',
+          'https://www.instagram.com/daruoktabuana/',
         ],
         knowsAbout: [
-          'Backend Engineering',
           'Artificial Intelligence',
           'Machine Learning',
-          'DevOps',
-          'MLOps',
+          'Deep Learning',
+          'Python',
+          'PyTorch',
+          'TensorFlow',
+          'RAG pipelines',
+          'Large Language Models',
         ],
       },
       {
         '@type': 'WebSite',
-        name: 'Muhammad Attan | Software Engineer',
+        name: 'Daru Okta Buana - AI/ML Engineer',
         url: siteUrl,
         description:
-          'Portfolio of Muhammad Attan, software engineer focused on backend systems, AI/ML, DevOps, and MLOps.',
-        author: { '@type': 'Person', name: 'Muhammad Attan' },
+          'Daru Okta Buana is an AI/ML Engineer specializing in artificial intelligence, machine learning models, RAG pipelines, and deep learning. Explore projects in scaling AI models.',
+        author: { '@type': 'Person', name: 'Daru Okta Buana' },
       },
     ],
   });
@@ -53,7 +62,11 @@
 <svelte:head>
   <title>{siteTitle}</title>
   <meta name="description" content={siteDescription} />
-  <meta name="author" content="Muhammad Attan" />
+  <meta
+    name="keywords"
+    content="Daru Okta Buana, AI Engineer, ML Engineer, AI/ML, Python, TensorFlow, PyTorch, RAG pipelines, Large Language Models, Deep Learning, Portfolio"
+  />
+  <meta name="author" content="Daru Okta Buana" />
   <meta name="robots" content={page.status === 404 ? 'noindex, follow' : 'index, follow'} />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href={canonical} />
@@ -62,13 +75,13 @@
   <meta property="og:title" content={siteTitle} />
   <meta property="og:description" content={siteDescription} />
   <meta property="og:image" content={`${siteUrl}${profileImage}`} />
-  <meta property="og:image:alt" content="Muhammad Attan profile portrait" />
-  <meta property="og:site_name" content="Muhammad Attan" />
+  <meta property="og:image:alt" content="Daru Okta Buana profile portrait" />
+  <meta property="og:site_name" content="Daru Okta Buana" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={siteTitle} />
   <meta name="twitter:description" content={siteDescription} />
   <meta name="twitter:image" content={`${siteUrl}${profileImage}`} />
-  <meta name="twitter:image:alt" content="Muhammad Attan profile portrait" />
+  <meta name="twitter:image:alt" content="Daru Okta Buana profile portrait" />
   {@html `${String.fromCharCode(60)}script type="application/ld+json">${JSON.stringify(
     structuredData,
   ).replace(/</g, '\\u003c')}${String.fromCharCode(60)}/script>`}

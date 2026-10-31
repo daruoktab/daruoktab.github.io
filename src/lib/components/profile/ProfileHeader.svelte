@@ -3,8 +3,12 @@
   import ProfilePict from '../../assets/images/image1-1024.webp';
   import ProfilePictMedium from '../../assets/images/image1-512.webp';
   import ProfilePictSmall from '../../assets/images/image1-256.webp';
+  import FullBodyPict from '../../assets/images/daru-fullbody.webp';
   import background from '../../assets/images/background.webp';
   import { profileData } from '$lib/data/profile';
+  import ImageLightbox from './ImageLightbox.svelte';
+
+  let isPhotoModalOpen = $state(false);
 </script>
 
 <section class="bg-white px-7 pb-7">
@@ -22,7 +26,7 @@
 
   <!-- PROFILE CONTENT -->
   <div class="relative">
-    <!-- OPEN TO WORK THOUGHT BUBBLE -->
+    <!-- OPEN TO WORK THOUGHT BUBBLE (COMMENTED OUT)
     <div
       class="animate-bounce-slow absolute -top-20 left-20 z-50 drop-shadow-md sm:-top-22 sm:left-22"
     >
@@ -41,14 +45,20 @@
         class="absolute top-full left-0.5 mt-4.5 h-1.5 w-1.5 rounded-full border border-gray-200 bg-white"
       ></span>
     </div>
+    -->
 
     <!-- PROFILE PHOTO -->
     <div class="absolute -top-16 left-0 z-40">
       <!-- PHOTO -->
-      <div class="h-32 w-32 overflow-hidden rounded-3xl border-6 border-white bg-gray-200">
+      <button
+        type="button"
+        onclick={() => (isPhotoModalOpen = true)}
+        aria-label="View full-body photo of {profileData.name}"
+        class="h-32 w-32 cursor-zoom-in overflow-hidden rounded-3xl border-6 border-white bg-gray-200 block p-0"
+      >
         <img
           src={ProfilePict}
-          alt="Muhammad Attan"
+          alt={profileData.name}
           srcset={`${ProfilePictSmall} 256w, ${ProfilePictMedium} 512w, ${ProfilePict} 1024w`}
           sizes="128px"
           width="128"
@@ -57,13 +67,13 @@
           decoding="async"
           class="h-full w-full object-cover"
         />
-      </div>
+      </button>
     </div>
 
     <!-- DOWNLOAD CV -->
     <div class="flex justify-end pt-5">
       <a
-        href="https://drive.google.com/file/d/1ZUzloulgOKLxN1ImergkLxZKoKqDMCs5/view"
+        href={profileData.cvUrl}
         target="_blank"
         download
         aria-label="Download CV"
@@ -74,89 +84,97 @@
       </a>
     </div>
 
-    <!-- NAME -->
+    <!-- PROFILE DETAILS -->
     <div class="mt-10">
-      <h1 class="text-3xl font-semibold tracking-tight text-black">Muhammad Attan</h1>
+      <!-- NAME -->
+      <div>
+        <h1 class="text-3xl font-semibold tracking-tight text-black">{profileData.name}</h1>
 
-      <p class="text-base text-gray-500">@attmhd</p>
-    </div>
-
-    <!-- BIO -->
-    <p class="mt-6 max-w-2xl text-justify text-[17px] leading-tight text-gray-800">
-      {profileData.bio}
-    </p>
-
-    <!-- METADATA -->
-    <div
-      class="mt-6 flex flex-col items-start gap-y-4 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6"
-    >
-      <!-- INFO ITEMS -->
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <!-- ROLE -->
-        <div class="flex items-center gap-2">
-          <Icon icon="lucide:briefcase" width={18} height={18} />
-
-          <span>Software Engineer</span>
-        </div>
-
-        <!-- LOCATION -->
-        <div class="flex items-center gap-2">
-          <Icon icon="lucide:map-pin" width={18} height={18} />
-
-          <span>Mars</span>
-        </div>
+        <p class="text-base text-gray-500">{profileData.handle}</p>
       </div>
 
-      <!-- SOCIAL MEDIA -->
-      <div class="flex w-full items-center gap-4 sm:ml-auto sm:w-auto">
-        <!-- LINKEDIN -->
-        <a
-          href="https://linkedin.com/in/attmhd"
-          aria-label="Muhammad Attan on LinkedIn"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center gap-2 transition hover:text-black"
-        >
-          <Icon icon="simple-icons:linkedin" width={18} height={18} />
-        </a>
+      <!-- BIO -->
+      <p class="mt-6 text-justify text-[17px] leading-tight text-gray-800">
+        {profileData.bio}
+      </p>
 
-        <!-- GITHUB -->
-        <a
-          href="https://github.com/attmhd"
-          aria-label="Muhammad Attan on GitHub"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center gap-2 transition hover:text-black"
-        >
-          <Icon icon="simple-icons:github" width={18} height={18} />
-        </a>
+      <!-- METADATA -->
+      <div class="mt-6 flex flex-col gap-3.5 text-sm text-gray-500">
+        <!-- INFO ITEMS -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <!-- ROLE -->
+          <div class="flex items-center gap-2">
+            <Icon icon="lucide:briefcase" width={18} height={18} />
 
-        <!-- LEETCODE -->
-        <a
-          href="https://leetcode.com/u/attmhd"
-          aria-label="Muhammad Attan on LeetCode"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center gap-2 transition hover:text-black"
-        >
-          <Icon icon="simple-icons:leetcode" width={18} height={18} />
-        </a>
+            <span>{profileData.role}</span>
+          </div>
 
-        <!-- MEDIUM -->
-        <a
-          href="https://attmhd.medium.com/"
-          aria-label="Muhammad Attan on Medium"
-          target="_blank"
-          rel="noreferrer"
-          class="flex items-center gap-2 transition hover:text-black"
-        >
-          <Icon icon="simple-icons:medium" width={18} height={18} />
-        </a>
+          <!-- LOCATION -->
+          <div class="flex items-center gap-2">
+            <Icon icon="lucide:map-pin" width={18} height={18} />
+
+            <span>{profileData.location}</span>
+          </div>
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+        <div class="flex items-center gap-4 pt-0.5">
+          <!-- LINKEDIN -->
+          <a
+            href={profileData.linkedin}
+            aria-label="{profileData.name} on LinkedIn"
+            target="_blank"
+            rel="noreferrer"
+            class="flex items-center gap-2 transition hover:text-black"
+          >
+            <Icon icon="simple-icons:linkedin" width={18} height={18} />
+          </a>
+
+          <!-- GITHUB -->
+          <a
+            href={profileData.github}
+            aria-label="{profileData.name} on GitHub"
+            target="_blank"
+            rel="noreferrer"
+            class="flex items-center gap-2 transition hover:text-black"
+          >
+            <Icon icon="simple-icons:github" width={18} height={18} />
+          </a>
+
+          <!-- INSTAGRAM -->
+          <a
+            href={profileData.instagram}
+            aria-label="{profileData.name} on Instagram"
+            target="_blank"
+            rel="noreferrer"
+            class="flex items-center gap-2 transition hover:text-black"
+          >
+            <Icon icon="simple-icons:instagram" width={18} height={18} />
+          </a>
+
+          <!-- EMAIL -->
+          <a
+            href={`mailto:${profileData.email}`}
+            aria-label="Email {profileData.name}"
+            class="flex items-center gap-2 transition hover:text-black"
+          >
+            <Icon icon="lucide:mail" width={18} height={18} />
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<ImageLightbox
+  src={FullBodyPict}
+  alt="{profileData.name} full-body portrait"
+  title={profileData.name}
+  subtitle="{profileData.role} · FIDE Candidate Master (CM)"
+  bind:isOpen={isPhotoModalOpen}
+/>
+
+<!--
 <style>
   .animate-bounce-slow {
     animation: float 3s ease-in-out infinite;
@@ -171,3 +189,4 @@
     }
   }
 </style>
+-->

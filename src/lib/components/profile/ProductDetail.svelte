@@ -52,9 +52,7 @@
     <p class="mt-2 text-sm leading-7 text-gray-600">{product.audience}</p>
   </div>
   <div class="border-t border-gray-100 px-6 py-9 sm:px-10">
-    <h2 class="text-lg font-medium tracking-tight">
-      {product.id === 'cekrek-studio' ? 'The experience being built' : 'What you get'}
-    </h2>
+    <h2 class="text-lg font-medium tracking-tight">What you get</h2>
     <ol class="mt-5 divide-y divide-gray-100">
       {#each product.features as feature, index}
         <li class="flex gap-5 py-4 text-sm leading-6 text-gray-600">

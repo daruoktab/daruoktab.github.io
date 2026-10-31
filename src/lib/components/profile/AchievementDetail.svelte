@@ -42,18 +42,20 @@
     <p class="mt-3 text-sm text-gray-400">{achievement.event} · {achievement.year}</p>
     <p class="mt-5 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">{achievement.summary}</p>
     <div class="mt-7 flex flex-wrap gap-x-6 gap-y-4">
-      <a
-        href={`/projects/${achievement.projectId}`}
-        class="inline-flex items-center gap-2 border-b border-black pb-1 text-sm transition hover:text-gray-500"
-        >Explore the project <Icon icon="lucide:arrow-up-right" width={15} height={15} /></a
-      >
+      {#if achievement.projectId}
+        <a
+          href={`/projects/${achievement.projectId}`}
+          class="inline-flex items-center gap-2 border-b border-black pb-1 text-sm transition hover:text-gray-500"
+          >Explore the project <Icon icon="lucide:arrow-up-right" width={15} height={15} /></a
+        >
+      {/if}
       {#if achievement.url}
         <a
           href={achievement.url}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 border-b border-gray-300 pb-1 text-sm text-gray-600 transition hover:text-black"
-          >{achievement.id === 'pidi-semifinalist' ? 'Innovation profile' : 'Award announcement'}
+          >{achievement.urlLabel ?? 'Award announcement'}
           <Icon icon="lucide:external-link" width={15} height={15} /></a
         >
       {/if}

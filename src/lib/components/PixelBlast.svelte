@@ -374,9 +374,34 @@
 
       vec2 textUV = (pixelId * pixelSize + pixelSize * 0.5 + uResolution * 0.5) / uResolution;
       vec2 textCenter = vec2(textUV.x < 0.5 ? uTextCenters.x : uTextCenters.y, 0.5);
-      float textWave = pow(0.5 + 0.5 * sin(uTime * 1.8 - textCenter.x * 6.283185), 8.0);
-      textUV = textCenter + (textUV - textCenter) / (1.0 + textWave * 0.28);
-      float textMask = texture(uTextMask, textUV).r;
+
+      // Organic multi-directional random movement in all directions
+      float sideOffset = textUV.x < 0.5 ? 0.0 : 3.14159;
+      float t = uTime * 1.3;
+
+      // Multi-harmonic 2D drift across X, Y, and diagonals
+      vec2 randomDrift = vec2(
+        sin(t * 0.95 + textUV.y * 7.0 + sideOffset) * 0.024 +
+        cos(t * 1.6 - textUV.y * 3.0) * 0.014 +
+        sin(t * 2.7 + textUV.x * 10.0) * 0.008,
+
+        cos(t * 1.15 + textUV.x * 8.0 + sideOffset) * 0.038 +
+        sin(t * 1.45 - textUV.y * 5.0) * 0.022 +
+        cos(t * 2.3 + textUV.y * 12.0) * 0.010
+      );
+
+      // Subtle organic sway rotation & breathing pulse
+      float angle = sin(t * 0.85 + sideOffset) * 0.04;
+      float cosA = cos(angle);
+      float sinA = sin(angle);
+      mat2 rot = mat2(cosA, -sinA, sinA, cosA);
+
+      float breath = 0.06 * sin(t * 1.9 + textUV.y * 4.0 + sideOffset);
+
+      vec2 displacedUV = textUV - randomDrift;
+      displacedUV = textCenter + (rot * (displacedUV - textCenter)) / (1.0 + breath);
+
+      float textMask = texture(uTextMask, displacedUV).r;
       coverage = mix(coverage, 1.0, textMask);
 
       float M;
@@ -577,34 +602,41 @@
     const geometry = new THREE.PlaneGeometry(2, 2);
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
-    const resize = () => {
-      const width = container.clientWidth || 1;
+    const WORD_PAIRS: readonly [string, string][] = [
+      ['LLM', 'RAG'],
+      ['CHESS', 'DARU'],
+      ['GENAI', 'AGENT'],
+      ['VLMS', 'FIDE'],
+      ['AI', 'ML'],
+    ];
 
-      const height = container.clientHeight || 1;
+    let currentPairIndex = 0;
 
-      // Release GPU storage before changing the canvas texture dimensions.
-      if (textCanvas.width !== width || textCanvas.height !== height) {
-        textTexture.dispose();
-      }
-      textCanvas.width = width;
-      textCanvas.height = height;
+    const renderWords = (pairIndex: number) => {
+      const width = textCanvas.width;
+      const height = textCanvas.height;
       textContext.fillStyle = '#000';
       textContext.fillRect(0, 0, width, height);
 
       // Keep the lettering in the gutters outside the 768px content column.
       const gutter = (width - 768) / 2;
       uniforms.uTextCenters.value.set(gutter / 2 / width, 1 - gutter / 2 / width);
+
       if (gutter >= 64) {
-        const fontSize = Math.min(gutter * 0.65, height / 6.5, 120);
+        const pair = WORD_PAIRS[pairIndex % WORD_PAIRS.length];
+        const fontSize = Math.min(gutter * 0.65, height / 7, 110);
         const lineHeight = fontSize * 1.15;
         textContext.font = `900 ${fontSize}px monospace`;
         textContext.textAlign = 'center';
         textContext.textBaseline = 'middle';
         textContext.fillStyle = '#fff';
-        for (const [word, x] of [
-          ['INFO', gutter / 2],
-          ['LOKER', width - gutter / 2],
-        ] as const) {
+
+        const wordsWithPositions: readonly [string, number][] = [
+          [pair[0], gutter / 2],
+          [pair[1], width - gutter / 2],
+        ];
+
+        for (const [word, x] of wordsWithPositions) {
           [...word].forEach((letter, index) => {
             textContext.fillText(
               letter,
@@ -615,6 +647,20 @@
         }
       }
       textTexture.needsUpdate = true;
+    };
+
+    const resize = () => {
+      const width = container.clientWidth || 1;
+      const height = container.clientHeight || 1;
+
+      // Release GPU storage before changing the canvas texture dimensions.
+      if (textCanvas.width !== width || textCanvas.height !== height) {
+        textTexture.dispose();
+      }
+      textCanvas.width = width;
+      textCanvas.height = height;
+
+      renderWords(currentPairIndex);
 
       renderer.setSize(width, height, false);
 
@@ -656,10 +702,19 @@
     const timer = new THREE.Timer();
     timer.connect(document);
 
+    const WORD_CYCLE_INTERVAL = 3.5;
     let animationFrame = 0;
     const animate = () => {
       timer.update();
-      uniforms.uTime.value = timer.getElapsed() * speed;
+      const elapsed = timer.getElapsed();
+      uniforms.uTime.value = elapsed * speed;
+
+      // Cycle through word pairs (LLM/RAG, CHESS/DARU, GENAI/AGENT, VLMS/FIDE, AI/ML)
+      const cycleIndex = Math.floor(elapsed / WORD_CYCLE_INTERVAL) % WORD_PAIRS.length;
+      if (cycleIndex !== currentPairIndex) {
+        currentPairIndex = cycleIndex;
+        renderWords(currentPairIndex);
+      }
 
       renderer.render(scene, camera);
 

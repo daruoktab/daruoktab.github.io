@@ -4,29 +4,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 describe('ProfileHeader metadata layout', () => {
-  it('should group social media links in a dedicated right-aligned container', () => {
+  it('should group social media links in a dedicated container', () => {
     const filePath = path.resolve('src/lib/components/profile/ProfileHeader.svelte');
     const content = fs.readFileSync(filePath, 'utf-8');
 
-    // Social media links should be enclosed in a right-aligned container (e.g. ml-auto)
     const socialContainerRegex =
-      /<div class="(?=[^"]*ml-auto)(?=[^"]*flex)[^"]*">([\s\S]*?)<\/div>/;
+      /<!-- SOCIAL MEDIA -->\s*<div class="[^"]*flex[^"]*">([\s\S]*?)<\/div>/;
     const match = content.match(socialContainerRegex);
 
-    assert.ok(match, 'Expected a social container with ml-auto class');
+    assert.ok(match, 'Expected a social container with flex class');
     const socialBlock = match[1];
 
     assert.ok(
-      socialBlock.includes('simple-icons:linkedin') || socialBlock.includes('linkedin.com'),
-      'LinkedIn should be inside the right-aligned social container',
+      socialBlock.includes('simple-icons:linkedin') || socialBlock.includes('linkedin'),
+      'LinkedIn should be inside the social container',
     );
     assert.ok(
-      socialBlock.includes('simple-icons:medium') || socialBlock.includes('medium.com'),
-      'Medium should be inside the right-aligned social container',
+      socialBlock.includes('simple-icons:github') || socialBlock.includes('github'),
+      'GitHub should be inside the social container',
     );
     assert.ok(
-      socialBlock.includes('simple-icons:leetcode') && socialBlock.includes('leetcode.com'),
-      'LeetCode icon and link should be inside the right-aligned social container',
+      !content.includes('leetcode') && !content.includes('simple-icons:leetcode'),
+      'LeetCode link and icon should be removed from ProfileHeader',
+    );
+    assert.ok(
+      !content.includes('medium.com') && !content.includes('simple-icons:medium'),
+      'Medium link and icon should be removed from ProfileHeader',
     );
   });
 
@@ -41,13 +44,57 @@ describe('ProfileHeader metadata layout', () => {
     assert.ok(!content.includes('FOX MASCOT'), 'ProfileHeader should not contain mascot section');
   });
 
-  it('should render a hiring chat bubble with tail above the profile photo', () => {
+  it('should keep hiring chat bubble commented out (not rendered in active markup)', () => {
     const filePath = path.resolve('src/lib/components/profile/ProfileHeader.svelte');
     const content = fs.readFileSync(filePath, 'utf-8');
 
-    assert.match(content, /hire\s+me\s+bang/i, 'Should display the hiring message');
-    assert.match(content, /data-testid="thought-bubble"/, 'Should render thought bubble');
-    assert.match(content, /data-testid="thought-dot-lg"/, 'Should render large thought dot');
-    assert.match(content, /data-testid="thought-dot-sm"/, 'Should render small thought dot');
+    // Remove comments to verify it is not rendered in active markup
+    const contentWithoutComments = content.replace(/<!--[\s\S]*?-->/g, '');
+    assert.ok(
+      !contentWithoutComments.includes('data-testid="thought-bubble"'),
+      'Thought bubble must not be in active markup',
+    );
+    assert.ok(
+      !contentWithoutComments.includes('Hire me bang'),
+      'Hire me bang must not be in active markup',
+    );
+
+    // Verify it is preserved inside comments
+    assert.match(
+      content,
+      /<!--[\s\S]*data-testid="thought-bubble"[\s\S]*-->/,
+      'Thought bubble should be preserved in comments',
+    );
+  });
+
+  it('should render the full-body studio portrait card with balanced layout and proper image attributes in About.svelte', () => {
+    const filePath = path.resolve('src/lib/components/profile/About.svelte');
+    const content = fs.readFileSync(filePath, 'utf-8');
+
+    assert.ok(content.includes('FullBodyPict'), 'About should import FullBodyPict asset');
+    assert.match(
+      content,
+      /alt="Daru Okta Buana full-body portrait"/,
+      'Should include full-body portrait alt text',
+    );
+    assert.match(
+      content,
+      /aspect-\[1065\/1486\]/,
+      'Portrait card should maintain aspect-[1065/1486] with balanced margins',
+    );
+    assert.match(content, /rounded-2xl/, 'Portrait card should feature rounded-2xl corners');
+    assert.match(
+      content,
+      /object-contain/,
+      'Image should use object-contain to prevent cropping head or feet',
+    );
+    assert.match(
+      content,
+      /cursor-zoom-in/,
+      'Portrait card should have cursor-zoom-in to indicate interactive zoom',
+    );
+    assert.ok(content.includes('aboutData.languages'), 'About should render languages');
+    assert.ok(content.includes('aboutData.softSkills'), 'About should render soft skills');
+    assert.ok(content.includes('aboutData.interests'), 'About should render interests');
   });
 });

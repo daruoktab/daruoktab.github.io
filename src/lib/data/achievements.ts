@@ -4,8 +4,9 @@ export type Achievement = {
   event: string;
   year: string;
   url?: string;
+  urlLabel?: string;
   liveUrl?: string;
-  projectId: string;
+  projectId?: string;
   projectName: string;
   summary: string;
   problem: string;
@@ -23,135 +24,106 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    id: 'pidi-semifinalist',
-    title: 'Semifinalist',
-    event: 'PIDI Hackathon (Professional Track)',
-    url: 'https://innovation.pidi.id/inovasi/karsakito-ekosistem-produktivitas-ai-bahasa-nusantara',
-    liveUrl: 'https://karsakito.web.id/',
-    year: '2026',
-    projectId: 'project-karsakito-ai-backend',
-    projectName: 'KarsaKito',
-    gallery: [
-      { src: null, alt: 'KarsaKito team gallery placeholder 1' },
-      { src: null, alt: 'KarsaKito team gallery placeholder 2' },
-      { src: null, alt: 'KarsaKito team gallery placeholder 3' },
-    ],
+    id: 'meta-hackathon-top-50-finalist',
+    title: 'Top 50 Finalist',
+    event: 'Meta Hackathon (UrFinance)',
+    year: '2025',
+    projectId: 'project-urfinance',
+    projectName: 'UrFinance',
+    gallery: [{ src: null, alt: 'UrFinance Meta Hackathon preview' }],
     summary:
-      'A language-focused AI productivity platform, with backend services for Minangkabau translation, writing, and language etiquette.',
+      'Built a personal finance tracking application using a Multimodal LLM to extract transaction details from receipt and invoice images via OCR and summarize user expenses into structured financial reports.',
     problem:
-      'Writing and translating regional-language content requires attention to dialect, cultural context, and politeness. KarsaKito addresses this need through tools designed for Indonesian and Nusantara languages.',
+      'Manual expense tracking from physical and digital receipts is tedious and error-prone, preventing users from maintaining accurate personal finance records.',
     solution:
-      'The platform brings writing, text analysis, text transformation, and translation into one experience. My backend work supported Minangkabau language features through FastAPI services and integrated LLM providers.',
+      'UrFinance uses a Multimodal LLM and OCR pipeline to automatically extract line items, merchant details, and totals from receipt and invoice images, transforming them into categorized financial reports.',
     vision:
-      'Build AI language models and infrastructure for Nusantara languages that communities, institutions, developers, and businesses can use through products, APIs, and SDKs.',
-    role: 'AI Backend Engineer',
-    teamName: 'Tim Kito',
+      'Deliver frictionless, intelligent personal finance management powered by multimodal AI.',
+    role: 'AI Engineer',
+    teamName: 'UrFinance Team',
     teamSummary:
-      'KarsaKito is a team project. The platform represents our shared work; the contributions below describe my focus on the AI backend.',
+      'Developed for the Meta Hackathon (Oct 2025), where the project was selected as a Top 50 Finalist.',
     teamMembers: [
       {
-        name: 'Grafis Nuresa',
-        avatar: '/team/grafis-nuresa.jpg',
-        role: 'Project Lead, Business Analyst, dan UI/UX Strategist',
-        url: 'https://id.linkedin.com/in/grafis-nuresa',
-      },
-      {
-        name: 'Muhammad Attan',
-        avatar: '/team/muhammad-attan.webp',
-        role: 'AI/Backend Developer',
-        url: 'https://id.linkedin.com/in/attmhd',
-      },
-      {
-        name: 'Okyra Asyrafi Guchan',
-        role: 'Fullstack Developer',
-        url: 'https://id.linkedin.com/in/okyra-asyrafi-guchan',
-      },
-      {
-        name: 'Pandu Pratama Handika',
-        avatar: '/team/pandu-pratama-handika.jpg',
-        role: 'Frontend Developer',
-        url: 'https://id.linkedin.com/in/pandu-pratama-handika-8568131b2',
+        name: 'Daru Okta Buana',
+        avatar: '/team/daru-okta-buana.webp',
+        role: 'AI Engineer',
+        url: 'https://www.linkedin.com/in/daru-okta-buana/',
       },
     ],
     contributions: [
-      'Designed backend services for Minangkabau translation, writing assistance, and language etiquette.',
-      'Integrated LLM providers through LiteLLM, with retrieval and Redis caching.',
-      'Added input guardrails and Langfuse tracing for latency and model usage.',
+      'Built a personal finance tracking application using a Multimodal LLM to extract transaction details from receipt and invoice images via OCR.',
+      'Created a backend data pipeline to parse, categorize, and summarize user expenses into structured financial reports.',
     ],
   },
-
   {
-    id: 'firetech-most-creative-idea',
-    title: 'Most Creative Idea',
-    event: 'Firetech Hackathon',
-    year: '2025',
-    url: 'https://www.instagram.com/p/DQojG4jEgn1/',
-    liveUrl: 'https://ml.natta.biz.id/',
-    projectId: 'project-minang-language-dictionary',
-    projectName: 'Minang Language Dictionary',
-
-    gallery: [
-      { src: '/gallery/firetech-hackathon.jpg', alt: 'Firetech Hackathon team photo' },
-      { src: '/gallery/firetech-hackathon-2.jpeg', alt: 'Firetech Hackathon team photo' },
-      // { src: null, alt: 'Minang Language Dictionary application preview' },
-      // { src: null, alt: 'Firetech Hackathon project presentation' },
-    ],
-
+    id: 'bangkit-distinction-graduate',
+    title: 'Distinction Graduate (Top 10% of Cohort)',
+    event: 'Bangkit Academy 2024 (Google, GoTo & Traveloka)',
+    year: '2024',
+    projectId: 'project-fixu-bangkit-capstone',
+    projectName: 'FixU — Mental Health Screening App',
+    gallery: [{ src: null, alt: 'FixU Bangkit Academy Capstone preview' }],
     summary:
-      'An open-source digital dictionary concept for documenting and preserving Minangkabau vocabulary and regional dialects through community participation. Initiated and developed during Firetech Hackathon 2025, where the team received the Most Creative Idea award.',
-
+      'Graduated with Distinction (Top 10% of cohort) from the Bangkit Academy Machine Learning path and built FixU, a mental health screening application combining Neural Networks and RAG with the Gemini API.',
     problem:
-      'Minangkabau vocabulary and regional dialects represent valuable cultural knowledge that needs accessible ways to be documented and shared. A community-driven digital platform can help collect local vocabulary, make it easier to discover, and support long-term language preservation.',
-
+      'Accessible, preliminary mental health screening and empathetic informational support require both structured assessment models and reliable, context-aware conversational guidance.',
     solution:
-      'Initiated the product concept and built a web application for discovering and contributing Minangkabau vocabulary. The platform incorporates a contributor leaderboard to encourage community participation, with Supabase supporting the application data. The project explores how a collaborative dictionary could grow into a digital resource for cultural preservation.',
-
+      'Combined TensorFlow Neural Networks for screening assessment with a Retrieval-Augmented Generation (RAG) pipeline powered by the Google Gemini API, incorporating user feedback loops to refine response relevance.',
     vision:
-      'Build a community-driven digital resource for documenting Minangkabau vocabulary and regional dialects, preserving local cultural knowledge, and creating a foundation for future language technology and AI applications.',
-
-    role: 'Initiator & Full-stack Developer',
-
-    teamName: 'Natta STD',
-
+      'Make empathetic, AI-assisted mental health screening and resources more accessible and trustworthy.',
+    role: 'Machine Learning Cohort & Capstone ML Engineer',
+    teamName: 'FixU Capstone Team',
     teamSummary:
-      'A collaborative project developed for Firetech Hackathon 2025, where the team received the Most Creative Idea award. I initiated the idea, shaped the product concept, and built the application. Pandu contributed UI/UX design, Abdul Hadi presented the project, and Kausar and Zola provided supporting contributions during development. The project emphasized the originality and cultural relevance of the idea rather than technical complexity.',
-
+      'Completed as the capstone project for Bangkit Academy 2024 (supported by Google, GoTo, and Traveloka), graduating with Distinction in the Top 10% of the cohort.',
     teamMembers: [
       {
-        name: 'Muhammad Attan',
-        avatar: '/team/muhammad-attan.webp',
-        role: 'Initiator & Full-stack Developer',
-        url: 'https://github.com/attmhd',
-      },
-      {
-        name: 'Pandu Pratama Handika',
-        role: 'UI/UX Designer',
-        avatar: '/team/pandu-pratama-handika.jpg',
-        url: 'https://id.linkedin.com/in/pandu-pratama-handika-8568131b2',
-      },
-      {
-        name: 'Abdul Hadi',
-        role: 'Project Presenter',
-        url: 'https://www.linkedin.com/in/abdul-hadi-a26b16309/',
-      },
-      {
-        name: 'Kausar',
-        role: 'Frontend Development Contributor',
-        url: '#',
-      },
-      {
-        name: 'Zola',
-        role: 'Design Contributor',
-        url: '#',
+        name: 'Daru Okta Buana',
+        avatar: '/team/daru-okta-buana.webp',
+        role: 'Machine Learning Engineer',
+        url: 'https://github.com/daruoktab',
       },
     ],
-
     contributions: [
-      'Initiated the project idea and defined the product concept for a community-driven Minangkabau language dictionary.',
-      'Designed and built the application, implementing vocabulary discovery and community contribution functionality.',
-      'Developed the contributor leaderboard to encourage participation in documenting regional vocabulary.',
-      'Integrated Supabase to support the application data and collaborative experience.',
-      'Shaped the project narrative around cultural preservation, community participation, and the potential for future language technology.',
+      'Graduated with Distinction (Top 10% of cohort) from an intensive Machine Learning program covering data preparation, deep learning, and model deployment with TensorFlow.',
+      'Developed a mental health screening application combining Neural Networks and RAG with the Gemini API, incorporating user feedback to refine response relevance.',
+    ],
+  },
+  {
+    id: 'fide-candidate-master',
+    title: 'FIDE Candidate Master (CM)',
+    event: 'FIDE - World Chess Federation',
+    url: 'https://ratings.fide.com/profile/7108036',
+    urlLabel: 'FIDE Official Profile',
+    year: '2018',
+    projectName: 'FIDE Candidate Master (CM) — ID 7108036',
+    gallery: [
+      { src: '/team/daru-okta-buana.webp', alt: 'Daru Okta Buana — FIDE Candidate Master' },
+    ],
+    summary:
+      'Awarded the lifetime international Candidate Master (CM) title by the World Chess Federation (FIDE) for achieving an official Elo rating above 2000 in international tournament play.',
+    problem:
+      'Competing at the international master level in chess requires deep analytical calculation, pattern recognition, strategic planning, and composure under pressure.',
+    solution:
+      'Achieved an official FIDE Elo rating above 2000 in international competitive play and later shared structured chess training as a FIDE CM instructor and university training manager.',
+    vision:
+      'Apply disciplined analytical thinking, structured calculation, and strategic problem-solving from master-level chess to complex AI engineering challenges.',
+    role: 'FIDE Candidate Master (CM)',
+    teamName: 'FIDE ID: 7108036',
+    teamSummary:
+      'Lifetime international title awarded by FIDE (World Chess Federation), complemented by leadership as Manager of Training at UKM Catur UGM and Chess Instructor at SCUA Pusat.',
+    teamMembers: [
+      {
+        name: 'Daru Okta Buana',
+        avatar: '/team/daru-okta-buana.webp',
+        role: 'FIDE Candidate Master (CM)',
+        url: 'https://ratings.fide.com/profile/7108036',
+      },
+    ],
+    contributions: [
+      'Earned the lifetime FIDE Candidate Master (CM) title by surpassing a 2000 official FIDE Elo rating in international tournaments.',
+      'Taught structured chess classes covering opening preparation, tactical calculation, and endgame strategy at Sekolah Catur Utut Adianto (SCUA) Pusat.',
+      'Coordinated training curriculum and tournament preparation as Manager of Training at UKM Catur UGM.',
     ],
   },
 ];

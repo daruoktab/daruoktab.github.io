@@ -10,27 +10,27 @@ export const load: PageServerLoad = ({ params }) => {
   const sections = {
     '': {
       menu: 'Home',
-      title: 'Muhammad Attan | Software Engineer',
+      title: 'Daru Okta Buana - AI/ML Engineer',
       description:
-        'Muhammad Attan is a software engineer focused on backend systems, AI/ML, DevOps, MLOps, and practical digital products.',
+        'Daru Okta Buana is an AI/ML Engineer specializing in artificial intelligence, machine learning models, RAG pipelines, and deep learning. Explore projects in scaling AI models.',
     },
     projects: {
       menu: 'Projects',
-      title: 'Projects | Muhammad Attan',
+      title: 'Projects | Daru Okta Buana',
       description:
-        'Explore backend engineering, AI, machine learning, and MLOps projects by Muhammad Attan, with implementation details and source code.',
+        'Explore Generative AI, Large Language Model (LLM), Multimodal RAG, Document Extraction, and Backend API projects by Daru Okta Buana.',
     },
     product: {
       menu: 'Product',
-      title: 'Products | Muhammad Attan',
+      title: 'Products | Daru Okta Buana',
       description:
-        'Explore cekrek.studio, Nantee digital invitations, and Natta POS: practical products for celebrations and everyday business.',
+        'Explore Indonesian SFT T5Gemma-2, UrFinance, and FixU: open-weight language models and multimodal AI applications by Daru Okta Buana.',
     },
     certificates: {
       menu: 'Certificates',
-      title: 'Certificates | Muhammad Attan',
+      title: 'Certificates | Daru Okta Buana',
       description:
-        'Professional certificates and credentials earned by Muhammad Attan in software engineering, cloud computing, and machine learning.',
+        'Professional certifications and titles earned by Daru Okta Buana, including DataCamp AI Engineer Associate, IBM AI Product Manager, TensorFlow DCML, and FIDE Candidate Master (CM).',
     },
   } as const;
   if (Object.hasOwn(sections, path)) {
@@ -40,55 +40,55 @@ export const load: PageServerLoad = ({ params }) => {
       product: null,
       achievement: null,
       publication: null,
-      canonical: `https://attmhd.me/${path}`,
+      canonical: `https://daruoktab.dev/${path}`,
     };
   }
   const achievement = achievements.find((item) => path === `achievements/${item.id}`);
   if (achievement)
     return {
       menu: 'Home' as const,
-      title: `${achievement.projectName} — ${achievement.title} | Muhammad Attan`,
+      title: `${achievement.projectName} — ${achievement.title} | Daru Okta Buana`,
       description: achievement.summary,
       project: null,
       product: null,
       achievement,
       publication: null,
-      canonical: `https://attmhd.me/${path}`,
+      canonical: `https://daruoktab.dev/${path}`,
     };
   const product = products.find((item) => path === `product/${item.id}`);
   if (product)
     return {
       menu: 'Product' as const,
-      title: `${product.title} | Muhammad Attan`,
+      title: `${product.title} | Daru Okta Buana`,
       description: product.description,
       project: null,
       product,
       achievement: null,
       publication: null,
-      canonical: `https://attmhd.me/${path}`,
+      canonical: `https://daruoktab.dev/${path}`,
     };
   const project = projects.find((item) => path === `projects/${item.id}`);
   const publication = publications.find((item) => path === `publications/${item.id}`);
   if (publication)
     return {
       menu: 'Home' as const,
-      title: `${publication.title} | Muhammad Attan`,
+      title: `${publication.title} | Daru Okta Buana`,
       description: publication.description,
       project: null,
       product: null,
       achievement: null,
       publication,
-      canonical: `https://attmhd.me/${path}`,
+      canonical: `https://daruoktab.dev/${path}`,
     };
   if (!project) error(404, 'Page not found');
   return {
     menu: 'Projects' as const,
-    title: `${project.title} | Muhammad Attan`,
+    title: `${project.title} | Daru Okta Buana`,
     description: project.description,
     project,
     product: null,
     achievement: null,
     publication: null,
-    canonical: `https://attmhd.me/${path}`,
+    canonical: `https://daruoktab.dev/${path}`,
   };
 };

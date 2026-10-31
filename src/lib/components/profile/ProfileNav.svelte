@@ -60,7 +60,7 @@
   });
 </script>
 
-<nav class="sticky top-0 z-40 border-t border-gray-300 bg-white/90 backdrop-blur-md">
+<nav class="sticky top-0 z-40 border-y border-gray-200 bg-white/90 backdrop-blur-md">
   <div class="flex h-16 items-center px-3 sm:px-5">
     {#each menus as menu}
       <a
