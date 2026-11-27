@@ -41,7 +41,9 @@
 
         <!-- PROJECT IMAGE -->
         <div
-          class="relative mt-4 aspect-4/2.5 w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-100"
+          class={`relative mt-4 aspect-4/2.5 w-full overflow-hidden rounded-lg border border-gray-200 ${
+            project.imageFit === 'contain' ? 'bg-white p-1.5' : 'bg-gray-100'
+          }`}
         >
           <img
             src={project.image}
@@ -50,8 +52,19 @@
             height="400"
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-500"
+            class={`h-full w-full transition-transform duration-500 ${
+              project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+            }`}
           />
+          {#if project.showcase}
+            <span
+              class="absolute bottom-2.5 right-2.5 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-sm"
+            >
+              {project.showcase === 'enterprise-doc-rag'
+                ? 'Interactive · NDA Demo'
+                : 'Interactive · GIF'}
+            </span>
+          {/if}
         </div>
 
         <!-- TECHNOLOGIES -->

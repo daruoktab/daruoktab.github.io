@@ -1,5 +1,11 @@
 import projectFallback from '$lib/assets/images/404.webp';
 
+export type ProjectGalleryItem = {
+  src: string;
+  label: string;
+  caption: string;
+};
+
 export type Project = {
   id: string;
   number: string;
@@ -11,13 +17,18 @@ export type Project = {
   technologies: string[];
   href: string;
   image: string;
+  imageFit?: 'cover' | 'contain';
   details: string;
   category: string;
   gallery: string[];
+  galleryItems?: ProjectGalleryItem[];
   ownership: string;
   team: string;
   demoUrl: string | null;
+  demoLabel?: string;
   repositoryUrl: string | null;
+  repoLabel?: string;
+  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag';
   responsibilities: string[];
   features: string[];
   impacts: string[];
@@ -30,6 +41,13 @@ type ProjectContent = {
   technologies: string[];
   githubUrl?: string;
   demoUrl?: string;
+  demoLabel?: string;
+  repoLabel?: string;
+  image?: string;
+  imageFit?: 'cover' | 'contain';
+  gallery?: string[];
+  galleryItems?: ProjectGalleryItem[];
+  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag';
   category: string;
   year?: string;
   role?: string;
@@ -41,6 +59,79 @@ type ProjectContent = {
 };
 
 const projectContent: ProjectContent[] = [
+  {
+    id: 'project-prism-t5gemma2-4b',
+    title: 'Prism-T5Gemma2-4B — Unified Multimodal Reranker & Decision Engine',
+    description:
+      'Open-weight non-autoregressive multimodal encoder-decoder unifying Lychee/KaLM-Reranker-V1-Large-R2, Bongard-Mini System-One bilinear judgment, and INTRA Reverse-QWK algebraic memory compression (870.4× cross-KV reduction) onto one T5Gemma-2 4B-4B backbone, available in both BF16 (15.05 GB) and 4-Bit NF4 (4.89 GB for 6 GB GPUs).',
+    technologies: [
+      'T5Gemma-2',
+      'PyTorch',
+      'Transformers',
+      'SigLIP 417M',
+      'BitsAndBytes NF4',
+      'Task Arithmetic',
+      'INTRA RQWK',
+      'Hydragen LSE',
+      'llama.cpp',
+      'Hugging Face',
+    ],
+    demoUrl: 'https://huggingface.co/daruokta/prism-t5gemma2-4b',
+    demoLabel: 'Hugging Face Model Card',
+    githubUrl: 'https://github.com/daruoktab',
+    repoLabel: 'GitHub Profile',
+    image: '/images/prism/prism_architecture_animated.gif',
+    imageFit: 'contain',
+    showcase: 'prism-t5gemma2',
+    galleryItems: [
+      {
+        src: '/images/prism/prism_architecture_animated.gif',
+        label: 'Micro-Architecture',
+        caption:
+          'Complete 34L Encoder-Decoder Transformer micro-architecture & animated single-pass multimodal token journey (Input → MEP/INTRA → Merged Softmax → Dual Heads).',
+      },
+      {
+        src: '/images/prism/token_window_flow_animated.gif',
+        label: 'Context Window',
+        caption:
+          'Independent RoPE position spaces (0..N_enc-1 vs reset 0..N_dec-1), RoPE-free K_cross, and SWA vs. Global merged attention widths.',
+      },
+      {
+        src: '/images/prism/funnel_vs_judge_animated.gif',
+        label: 'Funnel vs. Judge',
+        caption:
+          'Zero re-encoding 2-hop synergy: Pointwise KaLM/Lychee Search Funnel narrows cached chunks into Listwise Bongard Bilinear Judge.',
+      },
+      {
+        src: '/images/prism/compression_and_orthogonality.png',
+        label: 'Orthogonality & 870×',
+        caption:
+          'Parameter-space separation across all 1,327 tensors (attn cos 0.0013/0.0007, 0% MLP overlap) and 870.4× cross-memory compression.',
+      },
+    ],
+    category: 'AI/ML',
+    year: '2026',
+    role: 'AI Systems Researcher & Creator',
+    ownership: 'Open-Source Model Release',
+    team: 'Independent Research (daruokta)',
+    responsibilities: [
+      'Audited parameter-space orthogonality across all 1,327 tensors of google/t5gemma-2-4b-4b, proving near-zero interference (cos = 0.0013 / 0.0007 in attention, 0% overlap across 204 MLPs & 410 norms) and designing the Split Task Arithmetic merge recipe (K1 + B_mlp0.5).',
+      'Implemented the unified PrismT5Gemma2 runtime combining offline hierarchical Lychee MEP caching (r=2 base deriving r=4..32 algebraically), INTRA Reverse-QWK INT8 k_bar compression (870.4× smaller), and Hydragen partitioned LSE batching.',
+      'Built and verified the pre-quantized 4-Bit BitsAndBytes NF4 variant (4.89 GB VRAM, 2.29 s reload) running locally on a 6 GB RTX 3060 Laptop GPU alongside custom llama.cpp T5Gemma-2 GGUF & decision-head validation.',
+      'Authored reproducible evaluation suites (BF16 & NF4) covering multi-hop RAG, zero-shot multimodal SigLIP image reranking, calibrated noul/choice/score verdicts, and Indonesian TyDiQA, published openly on Hugging Face.',
+    ],
+    features: [
+      'Single offline encoder pass shared across both Pointwise KaLM/Lychee Reranking and Listwise Bongard System-One Judgment (0 online re-encoding)',
+      'Up to 870.4× cross-memory compression (142.61 MB → 0.16 MB / 1K tokens) via RoPE-free INTRA Reverse-QWK INT8 k_bar + hierarchical MEP pooling',
+      'Native multimodal image + text support via intact 417M SigLIP vision tower and Bongard multimodal projector (256 → 64 pooled visual tokens)',
+      'Dual weight variants on Hugging Face: full BF16 (15.05 GB) and calibration-free 4-Bit NF4 (4.89 GB) fitting consumer 6 GB CUDA GPUs',
+    ],
+    impacts: [
+      'Achieved 100% pairwise reranking accuracy across r = 2..16, 3/3 zero-lexical-overlap 2-hop multi-hop pipeline accuracy (~300 ms), and 15/15 (100%) on Indonesian TyDiQA locally on a 6 GB laptop GPU.',
+      'Unlocked emergent cross-paper stacking (1 + 1 > 2): zero-shot image reranking in KaLM via Bongard projector, MEP compression resilience in Bongard, and encoder de-anisotropy (0.833 → 0.459).',
+      'Replaced 2–3 separate specialist reranker and verifier models with a single unified multimodal checkpoint delivering calibrated True/False/Null abstention and ordinal rubric scores.',
+    ],
+  },
   {
     id: 'project-multimodal-document-extraction-hybrid-rag',
     title: 'Multimodal Document Extraction & Hybrid RAG System',
@@ -58,6 +149,32 @@ const projectContent: ProjectContent[] = [
       'MCP',
     ],
     githubUrl: 'https://github.com/daruoktab',
+    repoLabel: 'GitHub Profile (Private Enterprise Repo)',
+    demoUrl: '#interactive-demo',
+    demoLabel: 'Live Demo (Sanitized)',
+    image: '/images/doc-intelligence/pipeline_architecture_animated.gif',
+    imageFit: 'contain',
+    showcase: 'enterprise-doc-rag',
+    galleryItems: [
+      {
+        src: '/images/doc-intelligence/pipeline_architecture_animated.gif',
+        label: 'System Architecture',
+        caption:
+          'Sanitized end-to-end conceptual pipeline: Multi-format ingestion → Layout OCR & VLM visual audit → Dual Hybrid RAG + Verified SQL store → Decoupled FastAPI/MCP gateway & HITL review.',
+      },
+      {
+        src: '/images/doc-intelligence/dual_retrieval_flow_animated.gif',
+        label: 'Hybrid RAG & SQL',
+        caption:
+          'Dual-track evidence routing via read-only MCP tools: narrative & visual context handled by Hybrid Vector/FTS + reranking, while tabular math routes to double-verified SQLite.',
+      },
+      {
+        src: '/images/doc-intelligence/quality_hitl_governance_animated.gif',
+        label: 'Quality & Governance',
+        caption:
+          'Defense-in-depth enterprise reliability: adaptive visual guardrails, tabular arithmetic reconciliation, atomic index versioning, and side-by-side Human-in-the-Loop review.',
+      },
+    ],
     category: 'AI/ML',
     year: '2026',
     role: 'AI Engineer Intern',
@@ -213,14 +330,20 @@ export const projects: Project[] = projectContent.map((project, index) => ({
   type: project.category,
   technologies: project.technologies,
   href: project.demoUrl ?? project.githubUrl ?? '#',
-  image: projectFallback,
+  image: project.image ?? projectFallback,
+  imageFit: project.imageFit ?? 'cover',
   details: project.description,
   category: project.category,
-  gallery: [projectFallback],
+  gallery: project.galleryItems?.map((item) => item.src) ??
+    project.gallery ?? [project.image ?? projectFallback],
+  galleryItems: project.galleryItems,
   ownership: project.ownership ?? 'Personal Project',
   team: project.team ?? 'Independent Project',
   demoUrl: project.demoUrl ?? null,
+  demoLabel: project.demoLabel,
   repositoryUrl: project.githubUrl ?? null,
+  repoLabel: project.repoLabel,
+  showcase: project.showcase,
   responsibilities: project.responsibilities ?? [
     `Designed and developed the ${project.title} project.`,
     `Applied ${project.technologies.slice(0, 3).join(', ')} in the implementation.`,

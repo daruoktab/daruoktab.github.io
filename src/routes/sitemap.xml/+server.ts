@@ -1,16 +1,15 @@
 import { achievements } from '$lib/data/achievements';
-import { products } from '$lib/data/products';
 import { publications } from '$lib/data/publications';
 import { projects } from '$lib/data/projects';
+
+export const prerender = true;
 
 export function GET() {
   const paths = [
     '',
     'projects',
-    'product',
     'certificates',
     ...achievements.map((achievement) => `achievements/${achievement.id}`),
-    ...products.map((product) => `product/${product.id}`),
     ...publications.map((publication) => `publications/${publication.id}`),
     ...projects.map((project) => `projects/${project.id}`),
   ];

@@ -1,9 +1,19 @@
 import { achievements } from '$lib/data/achievements';
 import { error } from '@sveltejs/kit';
-import { products } from '$lib/data/products';
 import { publications } from '$lib/data/publications';
 import { projects } from '$lib/data/projects';
-import type { PageServerLoad } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
+
+export const prerender = true;
+
+export const entries: EntryGenerator = () => [
+  { path: '' },
+  { path: 'projects' },
+  { path: 'certificates' },
+  ...achievements.map((item) => ({ path: `achievements/${item.id}` })),
+  ...publications.map((item) => ({ path: `publications/${item.id}` })),
+  ...projects.map((item) => ({ path: `projects/${item.id}` })),
+];
 
 export const load: PageServerLoad = ({ params }) => {
   const path = params.path ?? '';
@@ -20,12 +30,6 @@ export const load: PageServerLoad = ({ params }) => {
       description:
         'Explore Generative AI, Large Language Model (LLM), Multimodal RAG, Document Extraction, and Backend API projects by Daru Okta Buana.',
     },
-    product: {
-      menu: 'Product',
-      title: 'Products | Daru Okta Buana',
-      description:
-        'Explore Indonesian SFT T5Gemma-2, UrFinance, and FixU: open-weight language models and multimodal AI applications by Daru Okta Buana.',
-    },
     certificates: {
       menu: 'Certificates',
       title: 'Certificates | Daru Okta Buana',
@@ -37,7 +41,6 @@ export const load: PageServerLoad = ({ params }) => {
     return {
       ...sections[path as keyof typeof sections],
       project: null,
-      product: null,
       achievement: null,
       publication: null,
       canonical: `https://daruoktab.dev/${path}`,
@@ -50,20 +53,7 @@ export const load: PageServerLoad = ({ params }) => {
       title: `${achievement.projectName} — ${achievement.title} | Daru Okta Buana`,
       description: achievement.summary,
       project: null,
-      product: null,
       achievement,
-      publication: null,
-      canonical: `https://daruoktab.dev/${path}`,
-    };
-  const product = products.find((item) => path === `product/${item.id}`);
-  if (product)
-    return {
-      menu: 'Product' as const,
-      title: `${product.title} | Daru Okta Buana`,
-      description: product.description,
-      project: null,
-      product,
-      achievement: null,
       publication: null,
       canonical: `https://daruoktab.dev/${path}`,
     };
@@ -75,7 +65,6 @@ export const load: PageServerLoad = ({ params }) => {
       title: `${publication.title} | Daru Okta Buana`,
       description: publication.description,
       project: null,
-      product: null,
       achievement: null,
       publication,
       canonical: `https://daruoktab.dev/${path}`,
@@ -86,7 +75,6 @@ export const load: PageServerLoad = ({ params }) => {
     title: `${project.title} | Daru Okta Buana`,
     description: project.description,
     project,
-    product: null,
     achievement: null,
     publication: null,
     canonical: `https://daruoktab.dev/${path}`,

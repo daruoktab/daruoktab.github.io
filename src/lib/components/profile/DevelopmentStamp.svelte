@@ -1,4 +1,14 @@
-<span class="stamp">In Development</span>
+<script lang="ts">
+  let {
+    label = 'In Development',
+    variant = 'dev',
+  }: {
+    label?: string;
+    variant?: 'dev' | 'live';
+  } = $props();
+</script>
+
+<span class={variant === 'live' ? 'stamp stamp-live' : 'stamp'}>{label}</span>
 
 <style>
   .stamp {
@@ -16,5 +26,10 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     white-space: nowrap;
+  }
+
+  .stamp-live {
+    background: #ecfdf5f5;
+    color: #047857;
   }
 </style>

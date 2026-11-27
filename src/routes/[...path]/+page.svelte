@@ -4,9 +4,7 @@
   import ProfileNav from '$lib/components/profile/ProfileNav.svelte';
   import HomePage from '$lib/components/pages/HomePage.svelte';
   import ProjectsPage from '$lib/components/pages/ProjectsPage.svelte';
-  import ProductPage from '$lib/components/pages/ProductPage.svelte';
   import CertificatesPage from '$lib/components/pages/CertificatesPage.svelte';
-  import ProductDetail from '$lib/components/profile/ProductDetail.svelte';
   import ProjectDetail from '$lib/components/profile/ProjectDetail.svelte';
   import PublicationDetail from '$lib/components/profile/PublicationDetail.svelte';
   import AchievementDetail from '$lib/components/profile/AchievementDetail.svelte';
@@ -16,7 +14,6 @@
   let { data }: { data: PageData } = $props();
   const selectedAchievement = $derived(data.achievement);
   const activeMenu = $derived(data.menu);
-  const selectedProduct = $derived(data.product);
   const selectedProject = $derived(data.project);
   const selectedPublication = $derived(data.publication);
 
@@ -53,23 +50,19 @@
 
     <ProfileNav {activeMenu} />
 
-    {#if !selectedAchievement && !selectedProject && !selectedProduct && !selectedPublication && activeMenu !== 'Home'}
+    {#if !selectedAchievement && !selectedProject && !selectedPublication && activeMenu !== 'Home'}
       <h2 class="sr-only">{activeMenu}</h2>
     {/if}
     {#if selectedAchievement}
       <AchievementDetail achievement={selectedAchievement} />
     {:else if selectedPublication}
       <PublicationDetail publication={selectedPublication} />
-    {:else if selectedProduct}
-      <ProductDetail product={selectedProduct} />
     {:else if selectedProject}
       <ProjectDetail project={selectedProject} />
     {:else if activeMenu === 'Home'}
       <HomePage />
     {:else if activeMenu === 'Projects'}
       <ProjectsPage />
-    {:else if activeMenu === 'Product'}
-      <ProductPage />
     {:else if activeMenu === 'Certificates'}
       <CertificatesPage />
     {/if}

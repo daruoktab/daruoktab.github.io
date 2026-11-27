@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from '@iconify/svelte';
   import { onMount } from 'svelte';
-  type MenuName = 'Home' | 'Projects' | 'Product' | 'Certificates';
+  type MenuName = 'Home' | 'Projects' | 'Certificates';
 
   let {
     activeMenu,
@@ -15,7 +15,6 @@
   const menus = [
     { label: 'Home', icon: 'lucide:house' },
     { label: 'Projects', icon: 'lucide:folder-open' },
-    { label: 'Product', icon: 'lucide:package' },
     { label: 'Certificates', icon: 'lucide:award' },
   ] as const;
 

@@ -8,9 +8,9 @@ const xml = await sitemap.text();
 const paths = [...xml.matchAll(/<loc>https:\/\/daruoktab\.dev(.*?)<\/loc>/g)].map(
   (match) => match[1],
 );
-assert.equal(paths.length, 17);
-for (const id of ['indonesian-sft-t5gemma-2', 'urfinance', 'fixu'])
-  assert.ok(paths.includes(`/product/${id}`));
+assert.equal(paths.length, 15);
+assert.ok(paths.includes('/projects/project-prism-t5gemma2-4b'));
+assert.ok(paths.includes('/publications/prism-t5gemma2-4b-open-weights'));
 const titles = new Set();
 for (const path of paths) {
   const response = await fetch(`${base}${path}`);
@@ -34,18 +34,13 @@ for (const path of paths) {
     ])
       assert.ok(html.includes(heading), heading);
   }
-  if (path.startsWith('/product/')) {
-    assert.match(html, /What it offers/);
-    assert.match(html, /noopener noreferrer/);
-  }
-  if (path.startsWith('/projects/')) assert.match(html, /View Repository|Live Demo/);
+  if (path.startsWith('/projects/'))
+    assert.match(html, /View Repository|Live Demo|Hugging Face Model Card/);
 }
 for (const path of [
   '/missing-page',
   '/achievements/missing-achievement',
   '/achievements/meta-hackathon-top-50-finalist/extra',
-  '/product/missing-product',
-  '/product/urfinance/extra',
   '/projects/missing-project',
   '/projects/project-urfinance/extra',
 ]) {

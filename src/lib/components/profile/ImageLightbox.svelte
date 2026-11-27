@@ -6,12 +6,14 @@
     alt,
     title = '',
     subtitle = '',
+    wide = false,
     isOpen = $bindable(false),
   }: {
     src: string;
     alt: string;
     title?: string;
     subtitle?: string;
+    wide?: boolean;
     isOpen: boolean;
   } = $props();
 
@@ -58,12 +60,16 @@
 
     <!-- Modal Image Container -->
     <div
-      class="relative flex max-h-[88vh] max-w-[min(92vw,36rem)] flex-col items-center justify-center"
+      class={`relative flex max-h-[90vh] flex-col items-center justify-center ${
+        wide ? 'max-w-[min(96vw,78rem)]' : 'max-w-[min(92vw,36rem)]'
+      }`}
     >
       <img
         {src}
         {alt}
-        class="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/15"
+        class={`max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/15 ${
+          wide ? 'bg-white p-1.5 sm:p-2' : ''
+        }`}
       />
 
       <!-- Minimal Floating Glass Caption -->
