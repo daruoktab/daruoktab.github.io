@@ -50,7 +50,7 @@ export const aboutData: AboutData = {
     { label: 'AI Engineer Intern', detail: 'PT Bali Towerindo · Active', icon: 'lucide:briefcase' },
     { label: 'FIDE Candidate Master', detail: 'Lifetime Title · Elo 2000+', icon: 'lucide:crown' },
     {
-      label: 'S-1 TI UGM (3.16)',
+      label: 'S-1 TI UGM',
       detail: 'PYC Scholar · PBUB Chess',
       icon: 'lucide:graduation-cap',
     },

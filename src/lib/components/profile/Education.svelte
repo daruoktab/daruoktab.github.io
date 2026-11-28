@@ -38,13 +38,15 @@
             <div
               class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-gray-500 sm:mt-2 sm:gap-x-3 sm:text-base"
             >
-              <span>{item.gpa}</span>
               {#if item.location}
-                <span class="text-gray-300">|</span>
                 <span>{item.location}</span>
+                <span class="text-gray-300">|</span>
               {/if}
-              <span class="text-gray-300">|</span>
               <span>{item.period}</span>
+              {#if item.gpa}
+                <span class="text-gray-300">|</span>
+                <span>{item.gpa}</span>
+              {/if}
             </div>
             {#if item.highlights && item.highlights.length > 0}
               <ul
