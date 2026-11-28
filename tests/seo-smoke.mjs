@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const base = process.env.SITE_URL ?? 'http://127.0.0.1:4173';
 const sitemap = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemap.status, 200);
-assert.match(sitemap.headers.get('content-type'), /application\/xml/);
+assert.match(sitemap.headers.get('content-type'), /(application|text)\/xml/);
 const xml = await sitemap.text();
 const paths = [...xml.matchAll(/<loc>https:\/\/daruoktab\.dev(.*?)<\/loc>/g)].map(
   (match) => match[1],

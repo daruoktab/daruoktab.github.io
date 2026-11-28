@@ -62,7 +62,9 @@
             >
               {project.showcase === 'enterprise-doc-rag'
                 ? 'Interactive · NDA Demo'
-                : 'Interactive · GIF'}
+                : project.showcase === 'tempograph'
+                  ? 'Interactive · Live Demo'
+                  : 'Interactive · GIF'}
             </span>
           {/if}
         </div>

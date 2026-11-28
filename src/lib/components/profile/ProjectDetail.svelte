@@ -3,6 +3,7 @@
   import ImageLightbox from './ImageLightbox.svelte';
   import DocEngineShowcase from './DocEngineShowcase.svelte';
   import PrismShowcase from './PrismShowcase.svelte';
+  import TempographShowcase from './TempographShowcase.svelte';
 
   import type { Project } from '$lib/data/projects';
 
@@ -238,6 +239,8 @@
     <PrismShowcase />
   {:else if project.showcase === 'enterprise-doc-rag'}
     <DocEngineShowcase />
+  {:else if project.showcase === 'tempograph'}
+    <TempographShowcase />
   {/if}
 
   <!-- PROJECT INFORMATION -->

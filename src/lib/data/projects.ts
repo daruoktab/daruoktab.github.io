@@ -28,7 +28,7 @@ export type Project = {
   demoLabel?: string;
   repositoryUrl: string | null;
   repoLabel?: string;
-  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag';
+  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag' | 'tempograph';
   responsibilities: string[];
   features: string[];
   impacts: string[];
@@ -47,7 +47,7 @@ type ProjectContent = {
   imageFit?: 'cover' | 'contain';
   gallery?: string[];
   galleryItems?: ProjectGalleryItem[];
-  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag';
+  showcase?: 'prism-t5gemma2' | 'enterprise-doc-rag' | 'tempograph';
   category: string;
   year?: string;
   role?: string;
@@ -228,35 +228,68 @@ const projectContent: ProjectContent[] = [
   },
   {
     id: 'project-agentic-rag-temporal-kg',
-    title: 'Agentic RAG & Temporal Knowledge Graph',
+    title: 'Tempograph — Agentic RAG & Bi-Temporal Fact Graph',
     description:
-      'Undergraduate research system integrating Agentic Retrieval-Augmented Generation (RAG) with Temporal Knowledge Graphs to manage long-term conversational memory in multi-turn Indonesian chatbots and mitigate factual hallucinations.',
+      'SurrealDB-backed Agentic & Hybrid RAG system uniting a bi-temporal fact graph (episode → extracted_fact → entity ← community) with 768-d MTREE vector search, Graphiti-inspired dynamic entity deduplication, cosine ≥ 0.35 contradiction invalidation, Louvain communities, and RRF/MMR ranking for Indonesian long-context chatbots.',
     technologies: [
       'Python',
+      'SurrealDB',
+      'SurrealQL',
       'Agentic RAG',
-      'Temporal Knowledge Graphs',
-      'LLMs',
-      'NLP',
-      'LLM Evaluation',
+      'Bi-Temporal Graph',
+      'Google Gemini API',
+      'rapidfuzz',
+      'NetworkX Louvain',
+      'RRF & MMR',
+      'Novita AI',
     ],
-    githubUrl: 'https://github.com/daruoktab',
+    demoUrl: 'https://daruoktab.github.io/tempograph/',
+    demoLabel: 'Live Demo & Showcase',
+    githubUrl: 'https://github.com/daruoktab/tempograph',
+    repoLabel: 'View Repository',
+    image: '/images/tempograph/tempograph_architecture_animated.gif',
+    imageFit: 'contain',
+    showcase: 'tempograph',
+    galleryItems: [
+      {
+        src: '/images/tempograph/tempograph_architecture_animated.gif',
+        label: 'System Architecture',
+        caption:
+          'End-to-end Tempograph pipeline: 100-session Indonesian corpus → Graphiti-inspired fact ingestion → SurrealDB multi-model graph + 768-d MTREE store → Agentic & Hybrid retrieval.',
+      },
+      {
+        src: '/images/tempograph/bitemporal_maintenance_animated.gif',
+        label: 'Bi-Temporal Maintenance',
+        caption:
+          'Three memory hygiene passes: rapidfuzz + LLM dynamic entity deduplication, cosine ≥ 0.35 contradiction gate setting invalid_at without deleting history, and NetworkX Louvain community summaries.',
+      },
+      {
+        src: '/images/tempograph/hybrid_retrieval_flow_animated.gif',
+        label: 'Hybrid Retrieval & RRF',
+        caption:
+          'Parallel asyncio.gather retrieval fusing Agentic bi-temporal fact graph traversal (RRF + MMR + iterative sufficiency check) with top-5 Vanilla dense session passages.',
+      },
+    ],
     category: 'AI/ML',
     year: '2025 - 2026',
-    role: 'Undergraduate Researcher',
-    ownership: 'Academic Research',
+    role: 'Undergraduate Researcher & Creator',
+    ownership: 'Open-Source Academic Research',
     team: 'Universitas Gadjah Mada',
     responsibilities: [
-      'Developed an Agentic RAG System integrating Temporal Knowledge Graphs to manage long-term conversational memory in multi-turn chatbots.',
-      'Evaluated retrieval accuracy and context retention on Indonesian-language queries to reduce factual hallucinations in LLM responses.',
+      'Architected a multi-model SurrealDB schema combining 768-dim MTREE cosine vector indices (extracted_fact, session_passage) with directed graph relations (has_fact, fact_involves, has_member) and bi-temporal SQL predicates (valid_at / invalid_at).',
+      'Implemented three Graphiti-inspired maintenance algorithms: dynamic entity deduplication (rapidfuzz ≥85% auto-merge, 60–84% LLM contextual check, Shannon entropy filter), real-time contradiction resolution (cosine ≥0.35 setting invalid_at = reference_time), and NetworkX Louvain community summarization.',
+      'Built an Agentic & Parallel Hybrid retrieval engine supporting QueryType classification (factual, temporal, causal, aggregation, comparison), asyncio.gather dual-branch execution, Reciprocal Rank Fusion (RRF), Maximal Marginal Relevance (MMR), and iterative LLM sufficiency loops.',
+      'Generated and open-sourced a longitudinal Indonesian benchmark (100 multi-turn sessions, 1,143 turns, 3,150 annotated facts, 80 causal life events, and 100 multi-type evaluation queries) along with a live interactive showcase and 10-session React simulator.',
     ],
     features: [
-      'Agentic retrieval orchestration for multi-turn conversations',
-      'Temporal Knowledge Graph memory representation',
-      'Context retention and temporal reasoning over Indonesian queries',
-      'Hallucination evaluation and mitigation pipeline',
+      'Bi-temporal fact memory (valid_at & invalid_at) supporting non-destructive point-in-time queries directly in SurrealQL',
+      'Dynamic entity deduplication via rapidfuzz + LLM disambiguation & NetworkX Louvain community detection',
+      'Parallel Agentic + Vanilla Hybrid retrieval via asyncio.gather with RRF fusion, MMR diversification, and structured <FACTS> JSON context',
+      'Unified multi-provider stack supporting Google Gemini, Novita AI, and HuggingFace embedders plus live interactive web showcase & 10-session simulator',
     ],
     impacts: [
-      'Enhanced long-term conversational consistency and reduced factual hallucinations in Indonesian multi-turn dialogues.',
+      'Preserved chronological state evolution across 100 Indonesian multi-turn sessions without destructive fact overwriting, mitigating temporal hallucinations.',
+      'Delivered an open-source reproducible longitudinal dataset (3,150 ground-truth facts, 100 evaluation queries) and live browser showcase at daruoktab.github.io/tempograph.',
     ],
   },
   {

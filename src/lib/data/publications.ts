@@ -35,19 +35,22 @@ export const publications: Publication[] = [
   {
     id: 'agentic-rag-temporal-knowledge-graph',
     title:
-      'Agentic RAG System Integrating Temporal Knowledge Graphs for Long-Term Conversational Memory in Multi-Turn Chatbots',
+      'Tempograph: Agentic RAG with Bi-Temporal Fact Graphs on SurrealDB for Long-Context Indonesian Chatbots',
     journal: 'Universitas Gadjah Mada — Undergraduate Research',
-    url: 'https://github.com/daruoktab',
-    badgeLabel: 'UGM Research',
+    url: 'https://github.com/daruoktab/tempograph',
+    badgeLabel: 'UGM Research · Live Showcase',
     description:
-      'Research on integrating Agentic Retrieval-Augmented Generation (RAG) with Temporal Knowledge Graphs to improve context retention and reduce factual hallucinations in Indonesian multi-turn dialogues.',
+      'SurrealDB-backed Agentic & Hybrid RAG system combining bi-temporal fact graphs (valid_at / invalid_at), dynamic rapidfuzz entity deduplication, cosine >= 0.35 contradiction invalidation, Louvain communities, and RRF/MMR ranking.',
     abstract:
-      'Multi-turn conversational AI systems frequently struggle with long-term memory retention and temporal state updates, leading to factual hallucinations over extended interactions. This research develops an Agentic RAG architecture integrated with Temporal Knowledge Graphs (TKGs) to dynamically capture, update, and retrieve time-aware relational facts across multi-turn conversations. Evaluated on Indonesian-language queries, the proposed system improves retrieval accuracy and long-horizon context retention while significantly mitigating factual hallucinations in Large Language Model responses.',
+      'Multi-turn Indonesian conversational AI systems frequently suffer from long-term memory drift, entity alias fragmentation, and factual hallucinations when user states evolve over months. Tempograph addresses this via a multi-model SurrealDB architecture uniting 768-dim MTREE dense vectors with a bi-temporal fact graph (episode -> extracted_fact -> entity <- community). Inspired by Graphiti, ingestion executes dynamic entity deduplication (rapidfuzz >=85% auto-merge, 60-84% LLM check), real-time contradiction resolution (cosine >= 0.35 setting invalid_at = reference_time without destructive deletion), and NetworkX Louvain community summarization. Retrieval orchestrates parallel Agentic Graph and Vanilla Dense branches via asyncio.gather with RRF fusion and MMR diversification, evaluated across a 100-session (1,143-turn, 3,150-fact, 100-query) longitudinal Indonesian benchmark.',
     keywords: [
       'Agentic RAG',
-      'Temporal Knowledge Graphs',
+      'Bi-Temporal Knowledge Graph',
+      'SurrealDB',
       'Conversational Memory',
-      'Hallucination Mitigation',
+      'Entity Deduplication',
+      'Louvain Communities',
+      'RRF & MMR',
       'Indonesian NLP',
     ],
   },
