@@ -72,17 +72,37 @@
 
     <!-- DOWNLOAD CV -->
     <div class="flex justify-end pt-3.5 sm:pt-5">
-      <a
-        href={profileData.cvUrl}
-        target="_blank"
-        download
-        aria-label="Download CV"
-        title="Download CV"
-        class="z-40 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:border-gray-300 hover:bg-gray-100 hover:text-black"
+      <div
+        class="z-40 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 p-0.5 text-xs font-medium text-gray-700 shadow-2xs"
       >
-        <Icon icon="lucide:download" width={15} height={15} />
-        <span>CV</span>
-      </a>
+        <span class="inline-flex items-center gap-1 pl-2.5 pr-1.5 text-gray-500">
+          <Icon icon="lucide:download" width={14} height={14} />
+          <span>CV</span>
+        </span>
+        <a
+          href={profileData.cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          download="CV_ATS_DARU_OKTA_BUANA.pdf"
+          aria-label="Download CV"
+          title="Download CV (English)"
+          class="rounded-full px-2.5 py-1 text-gray-700 transition hover:bg-white hover:text-black hover:shadow-2xs"
+        >
+          EN
+        </a>
+        <span class="h-3 w-px bg-gray-200"></span>
+        <a
+          href={profileData.cvUrlId}
+          target="_blank"
+          rel="noopener noreferrer"
+          download="CV_ATS_DARU_OKTA_BUANA_ID.pdf"
+          aria-label="Download CV Bahasa Indonesia"
+          title="Download CV (Bahasa Indonesia)"
+          class="rounded-full px-2.5 py-1 text-gray-700 transition hover:bg-white hover:text-black hover:shadow-2xs"
+        >
+          ID
+        </a>
+      </div>
     </div>
 
     <!-- PROFILE DETAILS -->

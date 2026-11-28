@@ -50,9 +50,9 @@ export const certificates: Certificate[] = [
     id: 'fide-candidate-master-cm',
     title: 'FIDE Candidate Master (CM)',
     issuer: 'FIDE - World Chess Federation',
-    issueDate: 'Jan 2018',
+    issueDate: 'Aug 2018',
     description:
-      'Awarded the lifetime international chess title by FIDE for achieving an official Elo rating above 2000 in international tournament play (FIDE ID: 7108036).',
+      'Earned the lifetime direct CM title by finishing 2nd (Silver Medal) in Open U-16 Standard at the 3rd Eastern Asia Youth Chess Championship in Shanghai, China (FIDE ID: 7108036).',
     credentialUrl: 'https://ratings.fide.com/profile/7108036',
     skills: [
       'Competitive Chess',

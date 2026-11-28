@@ -8,6 +8,7 @@ export type ProfileData = {
   email: string;
   phone: string;
   cvUrl: string;
+  cvUrlId: string;
   website: string;
   websiteDisplay: string;
   linkedin: string;
@@ -24,7 +25,8 @@ export const profileData: ProfileData = {
   location: 'Bekasi, Jawa Barat, Indonesia',
   email: 'daruoktab@gmail.com',
   phone: '+62 812-2608-5076',
-  cvUrl: '/cv/daru-okta-buana-cv.pdf',
+  cvUrl: '/cv/CV_ATS_DARU_OKTA_BUANA.pdf',
+  cvUrlId: '/cv/CV_ATS_DARU_OKTA_BUANA_ID.pdf',
   website: 'https://daruoktab.dev',
   websiteDisplay: 'daruoktab.dev',
   linkedin: 'https://www.linkedin.com/in/daru-okta-buana/',
