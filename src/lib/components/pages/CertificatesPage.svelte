@@ -193,7 +193,7 @@
         </div>
 
         <!-- DESCRIPTION -->
-        <p class="mt-3 flex-1 text-sm leading-6 text-justify text-gray-600">
+        <p class="mt-3 flex-1 text-sm leading-6 text-justify max-sm:text-left text-gray-600">
           {item.description}
         </p>
 

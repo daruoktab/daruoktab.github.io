@@ -35,7 +35,7 @@
         </div>
 
         <!-- PROJECT DESCRIPTION -->
-        <p class="min-h-20 text-sm leading-6 text-gray-600 text-justify">
+        <p class="min-h-20 text-sm leading-6 text-justify max-sm:text-left text-gray-600">
           {project.description}
         </p>
 

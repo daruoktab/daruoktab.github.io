@@ -11,8 +11,8 @@
   let isPhotoModalOpen = $state(false);
 </script>
 
-<section class="bg-white px-7 pb-7">
-  <div class="relative -mx-7 h-70 overflow-hidden">
+<section class="bg-white px-5 pb-6 sm:px-7 sm:pb-7">
+  <div class="relative -mx-5 h-44 overflow-hidden sm:-mx-7 sm:h-70">
     <img
       src={background}
       alt=""
@@ -48,19 +48,19 @@
     -->
 
     <!-- PROFILE PHOTO -->
-    <div class="absolute -top-16 left-0 z-40">
+    <div class="absolute -top-12 left-0 z-40 sm:-top-16">
       <!-- PHOTO -->
       <button
         type="button"
         onclick={() => (isPhotoModalOpen = true)}
         aria-label="View full-body photo of {profileData.name}"
-        class="h-32 w-32 cursor-zoom-in overflow-hidden rounded-3xl border-6 border-white bg-gray-200 block p-0"
+        class="block h-24 w-24 cursor-zoom-in overflow-hidden rounded-3xl border-4 border-white bg-gray-200 p-0 shadow-xs sm:h-32 sm:w-32 sm:border-6"
       >
         <img
           src={ProfilePict}
           alt={profileData.name}
           srcset={`${ProfilePictSmall} 256w, ${ProfilePictMedium} 512w, ${ProfilePict} 1024w`}
-          sizes="128px"
+          sizes="(max-width: 639px) 96px, 128px"
           width="128"
           height="128"
           loading="eager"
@@ -71,30 +71,35 @@
     </div>
 
     <!-- DOWNLOAD CV -->
-    <div class="flex justify-end pt-5">
+    <div class="flex justify-end pt-3.5 sm:pt-5">
       <a
         href={profileData.cvUrl}
         target="_blank"
         download
         aria-label="Download CV"
         title="Download CV"
-        class="z-40 flex items-center gap-2 text-sm text-gray-500 transition hover:text-black"
+        class="z-40 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:border-gray-300 hover:bg-gray-100 hover:text-black"
       >
-        <Icon icon="lucide:download" width={20} height={20} />
+        <Icon icon="lucide:download" width={15} height={15} />
+        <span>CV</span>
       </a>
     </div>
 
     <!-- PROFILE DETAILS -->
-    <div class="mt-10">
+    <div class="mt-6 sm:mt-10">
       <!-- NAME -->
       <div>
-        <h1 class="text-3xl font-semibold tracking-tight text-black">{profileData.name}</h1>
+        <h1 class="text-2xl font-semibold tracking-tight text-black sm:text-3xl">
+          {profileData.name}
+        </h1>
 
-        <p class="text-base text-gray-500">{profileData.handle}</p>
+        <p class="text-sm text-gray-500 sm:text-base">{profileData.handle}</p>
       </div>
 
       <!-- BIO -->
-      <p class="mt-6 text-justify text-[17px] leading-tight text-gray-800">
+      <p
+        class="mt-4 text-[15px] leading-relaxed text-gray-700 text-justify max-sm:text-left sm:mt-6 sm:text-[17px] sm:leading-tight sm:text-gray-800"
+      >
         {profileData.bio}
       </p>
 
