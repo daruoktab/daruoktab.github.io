@@ -6,7 +6,6 @@
   import ProjectsPage from '$lib/components/pages/ProjectsPage.svelte';
   import CertificatesPage from '$lib/components/pages/CertificatesPage.svelte';
   import ProjectDetail from '$lib/components/profile/ProjectDetail.svelte';
-  import PublicationDetail from '$lib/components/profile/PublicationDetail.svelte';
   import AchievementDetail from '$lib/components/profile/AchievementDetail.svelte';
   import Footer from '$lib/components/profile/Footer.svelte';
 
@@ -15,7 +14,6 @@
   const selectedAchievement = $derived(data.achievement);
   const activeMenu = $derived(data.menu);
   const selectedProject = $derived(data.project);
-  const selectedPublication = $derived(data.publication);
 
   let PixelBlast = $state<typeof import('$lib/components/PixelBlast.svelte').default | null>(null);
 
@@ -50,13 +48,11 @@
 
     <ProfileNav {activeMenu} />
 
-    {#if !selectedAchievement && !selectedProject && !selectedPublication && activeMenu !== 'Home'}
+    {#if !selectedAchievement && !selectedProject && activeMenu !== 'Home'}
       <h2 class="sr-only">{activeMenu}</h2>
     {/if}
     {#if selectedAchievement}
       <AchievementDetail achievement={selectedAchievement} />
-    {:else if selectedPublication}
-      <PublicationDetail publication={selectedPublication} />
     {:else if selectedProject}
       <ProjectDetail project={selectedProject} />
     {:else if activeMenu === 'Home'}

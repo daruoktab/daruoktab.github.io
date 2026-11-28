@@ -1,6 +1,5 @@
 import { achievements } from '$lib/data/achievements';
 import { error } from '@sveltejs/kit';
-import { publications } from '$lib/data/publications';
 import { projects } from '$lib/data/projects';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -11,7 +10,6 @@ export const entries: EntryGenerator = () => [
   { path: 'projects' },
   { path: 'certificates' },
   ...achievements.map((item) => ({ path: `achievements/${item.id}` })),
-  ...publications.map((item) => ({ path: `publications/${item.id}` })),
   ...projects.map((item) => ({ path: `projects/${item.id}` })),
 ];
 
@@ -42,7 +40,6 @@ export const load: PageServerLoad = ({ params }) => {
       ...sections[path as keyof typeof sections],
       project: null,
       achievement: null,
-      publication: null,
       canonical: `https://daruoktab.dev/${path}`,
     };
   }
@@ -54,21 +51,9 @@ export const load: PageServerLoad = ({ params }) => {
       description: achievement.summary,
       project: null,
       achievement,
-      publication: null,
       canonical: `https://daruoktab.dev/${path}`,
     };
   const project = projects.find((item) => path === `projects/${item.id}`);
-  const publication = publications.find((item) => path === `publications/${item.id}`);
-  if (publication)
-    return {
-      menu: 'Home' as const,
-      title: `${publication.title} | Daru Okta Buana`,
-      description: publication.description,
-      project: null,
-      achievement: null,
-      publication,
-      canonical: `https://daruoktab.dev/${path}`,
-    };
   if (!project) error(404, 'Page not found');
   return {
     menu: 'Projects' as const,
@@ -76,7 +61,6 @@ export const load: PageServerLoad = ({ params }) => {
     description: project.description,
     project,
     achievement: null,
-    publication: null,
     canonical: `https://daruoktab.dev/${path}`,
   };
 };

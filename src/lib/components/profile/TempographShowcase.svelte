@@ -125,7 +125,8 @@
       score: '100% partial',
       tier: 'Auto-Merge (>=85%)',
       tone: 'emerald' as const,
-      detail: 'Exact first-name token containment; merged immediately via rapidfuzz without LLM call.',
+      detail:
+        'Exact first-name token containment; merged immediately via rapidfuzz without LLM call.',
     },
     {
       raw: 'Rizky (40×)',
@@ -133,7 +134,8 @@
       score: '100% partial',
       tier: 'Auto-Merge (>=85%)',
       tone: 'emerald' as const,
-      detail: 'Longest specific canonical name retained; all fact_involves edges redirected cleanly.',
+      detail:
+        'Longest specific canonical name retained; all fact_involves edges redirected cleanly.',
     },
     {
       raw: 'agensi (45×)',
@@ -149,14 +151,21 @@
       score: '64% + entropy',
       tier: 'LLM Check (60-84%)',
       tone: 'amber' as const,
-      detail: 'Passes Shannon character-entropy guard and resolves to Aisha’s father in family episodes.',
+      detail:
+        'Passes Shannon character-entropy guard and resolves to Aisha’s father in family episodes.',
     },
   ];
 
   const louvainCommunities = [
     {
       name: 'Agency & Creative Campaigns',
-      members: ['Dewi Lestari', 'agensi kecil', 'Kopi Senja Pagi', 'brand fashion', 'Cerita di Balik Cangkir'],
+      members: [
+        'Dewi Lestari',
+        'agensi kecil',
+        'Kopi Senja Pagi',
+        'brand fashion',
+        'Cerita di Balik Cangkir',
+      ],
       relation: 'community:agency -> has_member -> entity',
       summary:
         'Aisha dan partner-nya Dewi Lestari mengelola agensi konten kecil di Bandung, menangani kampanye brand fashion lokal dan kolaborasi Kopi Senja Pagi mulai dari pitching hingga peluncuran.',
@@ -191,7 +200,13 @@
       query: string;
       entities: string[];
       temporalPredicate: string;
-      graphFacts: { fact: string; validAt: string; source: string; rrf: string; widthPct: number }[];
+      graphFacts: {
+        fact: string;
+        validAt: string;
+        source: string;
+        rrf: string;
+        widthPct: number;
+      }[];
       vanillaPassages: { session: string; snippet: string; cosine: string; widthPct: number }[];
       expectedAnswer: string;
       modeNotes: Record<RetrievalMode, string>;
@@ -596,7 +611,8 @@
               Contradiction Gate Simulator (`_resolve_contradictions`)
             </p>
             <p class="mt-0.5 text-[11px] text-gray-500">
-              Incoming fact F6 vs. active same-entity fact F4 — LLM classification only runs when cosine &gt;= 0.35.
+              Incoming fact F6 vs. active same-entity fact F4 — LLM classification only runs when
+              cosine &gt;= 0.35.
             </p>
           </div>
           <span
@@ -652,29 +668,42 @@
 
         <div class="mt-3 rounded-lg bg-gray-900 p-3 font-mono text-[11px] leading-5 text-gray-100">
           {#if !gateTriggered}
-            <span class="text-emerald-400">-- Cosine &lt; 0.35: Unrelated topic, bypass LLM classifier (0 extra tokens)</span>
-            <br />CREATE extracted_fact SET fact_text = $new_fact, valid_at = $ref, invalid_at = NONE;
+            <span class="text-emerald-400"
+              >-- Cosine &lt; 0.35: Unrelated topic, bypass LLM classifier (0 extra tokens)</span
+            >
+            <br />CREATE extracted_fact SET fact_text = $new_fact, valid_at = $ref, invalid_at =
+            NONE;
           {:else if gateVerdict === 'contradictory'}
-            <span class="text-rose-400">-- Contradiction detected: preserve history via bi-temporal invalidation</span>
-            <br />UPDATE extracted_fact SET invalid_at = '2024-02-03T00:00:00Z' WHERE id = extracted_fact:f4;
-            <br />CREATE extracted_fact SET fact_text = $f6, valid_at = '2024-02-03T00:00:00Z', invalid_at = NONE;
+            <span class="text-rose-400"
+              >-- Contradiction detected: preserve history via bi-temporal invalidation</span
+            >
+            <br />UPDATE extracted_fact SET invalid_at = '2024-02-03T00:00:00Z' WHERE id =
+            extracted_fact:f4;
+            <br />CREATE extracted_fact SET fact_text = $f6, valid_at = '2024-02-03T00:00:00Z',
+            invalid_at = NONE;
           {:else if gateVerdict === 'duplicate'}
-            <span class="text-amber-300">-- Duplicate detected: suppress redundant write to keep vector index compact</span>
+            <span class="text-amber-300"
+              >-- Duplicate detected: suppress redundant write to keep vector index compact</span
+            >
             <br />RETURN false; -- Skip INSERT, retain existing active extracted_fact:f4
           {:else}
-            <span class="text-emerald-400">-- Compatible facts: store side-by-side under shared entity graph</span>
-            <br />CREATE extracted_fact SET fact_text = $f6, valid_at = '2024-02-03T00:00:00Z', invalid_at = NONE;
+            <span class="text-emerald-400"
+              >-- Compatible facts: store side-by-side under shared entity graph</span
+            >
+            <br />CREATE extracted_fact SET fact_text = $f6, valid_at = '2024-02-03T00:00:00Z',
+            invalid_at = NONE;
           {/if}
         </div>
       </div>
     </div>
 
-  <!-- TAB 2: ENTITY DEDUP & LOUVAIN COMMUNITIES -->
+    <!-- TAB 2: ENTITY DEDUP & LOUVAIN COMMUNITIES -->
   {:else if activeTab === 'maintenance'}
     <div class="mt-5 space-y-4 rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="font-mono text-xs text-gray-500">
-          Real entity co-mention graph extracted from Aisha’s 100-session corpus (29 raw nodes · 80 edges)
+          Real entity co-mention graph extracted from Aisha’s 100-session corpus (29 raw nodes · 80
+          edges)
         </p>
         <div class="inline-flex rounded-lg border border-gray-200 bg-white p-0.5">
           <button
@@ -715,7 +744,8 @@
             Unresolved Entity Mentions Before Deduplication
           </p>
           <p class="mt-1 text-xs text-gray-500">
-            Multi-turn Indonesian chat naturally alternates between short nicknames and full names, fragmenting graph edges unless unified.
+            Multi-turn Indonesian chat naturally alternates between short nicknames and full names,
+            fragmenting graph edges unless unified.
           </p>
           <div class="mt-3 flex flex-wrap gap-2">
             {#each rawMentions as node}
@@ -784,7 +814,7 @@
       {/if}
     </div>
 
-  <!-- TAB 3: AGENTIC / VANILLA / HYBRID RETRIEVAL EXPLORER -->
+    <!-- TAB 3: AGENTIC / VANILLA / HYBRID RETRIEVAL EXPLORER -->
   {:else}
     <div class="mt-5 space-y-4 rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:p-5">
       <!-- Query Selector & Mode Toggle -->
@@ -811,7 +841,9 @@
               type="button"
               onclick={() => (retrievalMode = mode as RetrievalMode)}
               class={`rounded-md px-2.5 py-1 font-mono text-[11px] capitalize transition ${
-                retrievalMode === mode ? 'bg-black font-semibold text-white' : 'text-gray-600 hover:text-black'
+                retrievalMode === mode
+                  ? 'bg-black font-semibold text-white'
+                  : 'text-gray-600 hover:text-black'
               }`}
             >
               {mode}
@@ -856,7 +888,9 @@
             <div class="mt-3 space-y-3">
               {#each currentQuery.graphFacts as item}
                 <div>
-                  <div class="flex items-center justify-between font-mono text-[10px] text-gray-500">
+                  <div
+                    class="flex items-center justify-between font-mono text-[10px] text-gray-500"
+                  >
                     <span>{item.validAt} · {item.source}</span>
                     <span class="font-semibold text-emerald-700">RRF {item.rrf}</span>
                   </div>
@@ -884,7 +918,9 @@
             <div class="mt-3 space-y-3">
               {#each currentQuery.vanillaPassages as item}
                 <div>
-                  <div class="flex items-center justify-between font-mono text-[10px] text-gray-500">
+                  <div
+                    class="flex items-center justify-between font-mono text-[10px] text-gray-500"
+                  >
                     <span>{item.session}</span>
                     <span class="font-semibold text-amber-700">cos {item.cosine}</span>
                   </div>

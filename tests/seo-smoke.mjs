@@ -8,9 +8,8 @@ const xml = await sitemap.text();
 const paths = [...xml.matchAll(/<loc>https:\/\/daruoktab\.dev(.*?)<\/loc>/g)].map(
   (match) => match[1],
 );
-assert.equal(paths.length, 15);
+assert.equal(paths.length, 12);
 assert.ok(paths.includes('/projects/project-prism-t5gemma2-4b'));
-assert.ok(paths.includes('/publications/prism-t5gemma2-4b-open-weights'));
 const titles = new Set();
 for (const path of paths) {
   const response = await fetch(`${base}${path}`);
