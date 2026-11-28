@@ -19,7 +19,7 @@ export const experiences: ExperienceItem[] = [
     role: 'AI Engineer Intern',
     type: 'Jakarta',
     logo: logoBaliTower,
-    period: 'Aug 2026 - Oct 2026',
+    period: 'Aug 2026 - Present',
     description: [
       'Built an end-to-end Multimodal Document Extraction Pipeline combining layout-aware OCR and Vision-Language Models (VLMs) with automated quality checks to extract structured text, tables, and diagrams.',
       'Developed a Hybrid RAG & Text-to-SQL System using Vector Databases and reranking, supporting background document indexing and concurrent search queries.',
