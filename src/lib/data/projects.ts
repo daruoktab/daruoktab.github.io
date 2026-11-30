@@ -115,9 +115,9 @@ const projectContent: ProjectContent[] = [
     ownership: 'Open-Source Model Release',
     team: 'Independent Research (daruokta)',
     responsibilities: [
-      'Audited parameter-space orthogonality across all 1,327 tensors of google/t5gemma-2-4b-4b, proving near-zero interference (cos = 0.0013 / 0.0007 in attention, 0% overlap across 204 MLPs & 410 norms) and designing the Split Task Arithmetic merge recipe (K1 + B_mlp0.5).',
-      'Implemented the unified PrismT5Gemma2 runtime combining offline hierarchical Lychee MEP caching (r=2 base deriving r=4..32 algebraically), INTRA Reverse-QWK INT8 k_bar compression (870.4× smaller), and Hydragen partitioned LSE batching.',
-      'Built and verified the pre-quantized 4-Bit BitsAndBytes NF4 variant (4.89 GB VRAM, 2.29 s reload) running locally on a 6 GB RTX 3060 Laptop GPU alongside custom llama.cpp T5Gemma-2 GGUF & decision-head validation.',
+      'Audited parameter-space orthogonality across all 1,327 tensors of google/t5gemma-2-4b-4b, proving near-zero interference (cos = 0.0013 / 0.0007 in attention, 0% overlap across 344 Bongard-only encoder/multimodal tensors) and designing the FP32 Split Task Arithmetic merge recipe (K1 + B_only1.0 + B_dec0.5).',
+      'Implemented the unified PrismT5Gemma2 runtime combining exact token-count hierarchical Lychee MEP caching (r=2 base deriving r=4..32 algebraically), RoPE-aware INTRA Reverse-QWK INT8 k_bar compression (870.4× k_bar reduction), 2-row LM-head slicing, JEPA mean-centering, and Hydragen partitioned LSE batching.',
+      'Built and verified the pre-quantized 4-Bit BitsAndBytes NF4 variant (4.90 GB load / 5.02 GB peak VRAM, 6/6 choice & 100% rerank accuracy) running locally on a 6 GB RTX 3060 Laptop GPU alongside custom llama.cpp T5Gemma-2 GGUF & decision-head validation.',
       'Authored reproducible evaluation suites (BF16 & NF4) covering multi-hop RAG, zero-shot multimodal SigLIP image reranking, calibrated noul/choice/score verdicts, and Indonesian TyDiQA, published openly on Hugging Face.',
     ],
     features: [

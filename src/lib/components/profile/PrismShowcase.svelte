@@ -56,20 +56,21 @@
 
   const benchmarkRows = [
     { metric: 'Weight Size on Disk', bf16: '15.05 GB', nf4: '4.89 GB (3.08× smaller)' },
-    { metric: 'VRAM (Load / Peak)', bf16: '~15.05 GB', nf4: '4.89 GB / 5.61 GB' },
+    { metric: 'VRAM (Load / Peak)', bf16: '~15.05 GB', nf4: '4.90 GB / 5.02 GB' },
     {
       metric: 'KaLM Rerank (r = 2, 4, 8, 16)',
-      bf16: '100% (mrg +0.430)',
-      nf4: '100% (mrg +0.404)',
+      bf16: '100% (r=4 mrg +0.440)',
+      nf4: '100% (r=4 mrg +0.425)',
     },
+    { metric: 'Bongard choice (6 Tasks)', bf16: '6/6 (100%)', nf4: '6/6 (100%)' },
     { metric: 'Bongard noul (True / False / Null)', bf16: '3/3 (100%)', nf4: '3/3 (100%)' },
-    { metric: 'Bongard score (0–4 Rubric)', bf16: '2.79 vs 0.34', nf4: '2.68 vs 0.37' },
+    { metric: 'Bongard score (0–4 Rubric)', bf16: '2.82 vs 0.31', nf4: '2.76 vs 0.29' },
     {
       metric: 'Bongard judge_many (1 Pass → 3 Qs)',
-      bf16: '100% (212.8 ms)',
-      nf4: '100% (330.3 ms)',
+      bf16: '100% (210.2 ms)',
+      nf4: '100% (310.9 ms)',
     },
-    { metric: 'Unified 2-Hop Pipeline', bf16: '3/3 (0.88–0.94 conf)', nf4: '3/3 (0.91+ conf)' },
+    { metric: 'Unified 2-Hop Pipeline', bf16: '3/3 (0.89–0.93 conf)', nf4: '3/3 (0.92–0.93 conf)' },
     { metric: 'Indonesian TyDiQA (Local RTX 3060)', bf16: '—', nf4: '15/15 (100% KaLM + Bongard)' },
   ];
 </script>
